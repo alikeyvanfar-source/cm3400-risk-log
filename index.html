@@ -656,7 +656,7 @@ function loadSlot(k,newPin){state.slots=state.slots||{};const fresh=!state.slots
   state.part=Math.max(state.part||1,Math.min(6,ms+1));   // resume at the WORK FRONTIER — visiting Part 1 to switch students must not demote where the returning student lands (sim-caught bug)
   if(fresh&&newPin)s.pin=newPin;
   SLOTKEYS.forEach(key=>s[key]=state[key]);}
-function persist(){syncCurrentSlot();cloudSync('work');const b=JSON.stringify(state);const how=scormSet(b)?'D2L':'this browser';try{localStorage.setItem('cm3400_risklog',b);}catch(e){}
+function persist(){syncCurrentSlot();cloudSync('work');const b=JSON.stringify((idSwitching&&idCommitted)?Object.assign({},state,idCommitted):state);/* CM-03: mid-switch, save the COMMITTED seat; a newly picked seat is saved as entered only after its PIN check */const how=scormSet(b)?'D2L':'this browser';try{localStorage.setItem('cm3400_risklog',b);}catch(e){}
   const m=document.getElementById('savedmsg');m.textContent='✓ saved to '+how;setTimeout(()=>m.textContent='',3500);}
 // ---- live Google mirror (instructor recovery net, his 2026-06-10 ask) — fire-and-forget, never blocks a student ----
 const SYNC_URL='https://script.google.com/macros/s/AKfycbyA9ik1oKKKJeqrmSgIaNDT_OF3tbaz7_tUCgduLeaezxo6pH6Wjk57Pf7ZHaqnkS5i/exec';   // LIVE — Google Drive recovery mirror (his account)
@@ -908,10 +908,12 @@ function renderNarrate(){
        return '<div class="p6move" style="border:1px solid #E4DECF;border-radius:9px;margin:8px 0;overflow:hidden;background:#fff">'+
          '<div class="p6movehd'+(open?' p6open':'')+'" id="p6hd-'+m.k+'" data-k="'+m.k+'" onclick="p6moveToggle(this.dataset.k)" style="display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;user-select:none">'+
            '<button class="vbtn" data-k="'+m.k+'" onclick="playMoveGuide(this.dataset.k,event)" title="Tap to hear how to write this move — in the instructor’s voice"><span class="vico">▶</span><span class="veq"><i></i><i></i><i></i><i></i></span><span class="vlbl">guide</span><span class="vprog"><b></b></span></button>'+
-           '<span id="p6car-'+m.k+'" style="color:#B9831D;font-size:12px;width:12px;flex:none">'+(open?'▾':'▸')+'</span>'+
+           '<span class="p6movetg" id="p6tg-'+m.k+'" role="button" tabindex="0" aria-expanded="'+(open?'true':'false')+'" aria-controls="p6body-'+m.k+'" onkeydown="p6moveKey(event,\''+m.k+'\')" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">'+   /* CM-04: keyboard toggle; the guide button stays its own button */
+           '<span id="p6car-'+m.k+'" aria-hidden="true" style="color:#B9831D;font-size:12px;width:12px;flex:none">'+(open?'▾':'▸')+'</span>'+
            '<span style="font-size:14px;font-weight:800;color:#13243B">'+m.title+'</span>'+
            '<span style="font-weight:700;color:#B9831D;font-size:12px;white-space:nowrap">· Criterion '+m.c+' · '+m.pts+' pts</span>'+
            '<span id="p6hb-'+m.k+'" style="margin-left:auto;flex:none;font-size:11.5px;font-weight:700;color:'+(ok?'#2E7D4F':'#8a93a0')+'">'+(ok?'✓ ':'')+n+' words</span>'+
+           '</span>'+
          '</div>'+
          '<div class="p6movebody" id="p6body-'+m.k+'" style="display:'+(open?'block':'none')+';padding:4px 13px 12px;border-top:1px solid #efe9da">'+
            '<div id="p6teach-'+m.k+'" style="font-size:13px;color:#3a4250;line-height:1.55;margin:8px 0 6px">'+m.teach+'</div>'+
@@ -953,9 +955,11 @@ function renderNarrate(){
 var p6openMove='feat';
 function p6moveToggle(k){var was=p6openMove;p6openMove=(was===k)?null:k;
   P6_MOVES.forEach(function(m){var b=document.getElementById('p6body-'+m.k),c=document.getElementById('p6car-'+m.k),o=(p6openMove===m.k);
-    if(b)b.style.display=o?'block':'none';if(c)c.textContent=o?'▾':'▸';var h=document.getElementById('p6hd-'+m.k);if(h)h.classList.toggle('p6open',o);});
+    if(b)b.style.display=o?'block':'none';if(c)c.textContent=o?'▾':'▸';var h=document.getElementById('p6hd-'+m.k);if(h)h.classList.toggle('p6open',o);
+    var tg=document.getElementById('p6tg-'+m.k);if(tg)tg.setAttribute('aria-expanded',o?'true':'false');});   // CM-04
   if(typeof stopMoveAudio==='function'&&p6openMove!==was)stopMoveAudio();
   var hd=p6openMove?document.getElementById('p6hd-'+p6openMove):null;if(hd)hd.scrollIntoView({block:'nearest',behavior:'smooth'});}
+function p6moveKey(e,k){if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(!e.repeat)p6moveToggle(k);}}   // CM-04: Enter / Space open and close a move, like a button
 function p6meter(k){var m=P6_MOVES.find(function(x){return x.k===k;});if(!m)return;var n=p6wc((p6o()[k]||'')),ok=n>=P6_MIN;
   var e=document.getElementById('p6c-'+k);if(e){e.textContent=(ok?'✓ ':'')+n+' words · aim for ~'+P6_TARGET+' (about half a page)';e.style.color=ok?'#2E7D4F':'#5B6675';}
   var b=document.getElementById('p6hb-'+k);if(b){b.textContent=(ok?'✓ ':'')+n+' words';b.style.color=ok?'#2E7D4F':'#8a93a0';}}
@@ -1581,9 +1585,9 @@ function capStop(){capList=null;capIdx=-1;const cb=document.getElementById('capb
 
 // ---- onboarding-screen voice guides (intro_1..4) — the 4 pages BEFORE the workspace ----
 let introAudio=null,introN=0;
-function stopIntroGuide(){if(introAudio){introAudio.ontimeupdate=null;introAudio.pause();introAudio=null;}
+function stopIntroGuide(){const had=!!introAudio;if(introAudio){introAudio.ontimeupdate=null;introAudio.pause();introAudio=null;}
   const b=document.getElementById('ipb'+introN);if(b)b.classList.remove('playing');introN=0;
-  document.querySelectorAll('.scr .kactive,.scr .kglow').forEach(el=>el.classList.remove('kactive','kglow'));capStop();}
+  document.querySelectorAll('.scr .kactive,.scr .kglow').forEach(el=>el.classList.remove('kactive','kglow'));if(had)capStop();}   // CM-01: hide the caption bar only when its OWN clip stops
 function introTarget(n,f){const S=['','#scr-overview','#scr-welcome','#scr-jackmo','#scr-identity'][n];
   const q=sel=>document.querySelector(S+' '+sel);
   if(n===1){if(f==='parts'||f==='lobj')return q('.lobj');if(f==='journey')return q('.lead');if(f==='next')return document.getElementById('o2w');}
@@ -1595,7 +1599,7 @@ function introTarget(n,f){const S=['','#scr-overview','#scr-welcome','#scr-jackm
     if(f==='idcard')return document.getElementById('dlid');if(f==='enter')return document.getElementById('enterws');}
   return null;}
 function playIntroGuide(n){if(introN===n){stopIntroGuide();return;}
-  stopIntroGuide();stopRowAudio();stopPageGuide();
+  stopAllAudio();   // CM-01: one voice at a time (also stops a Part 6 move guide and pauses a scene video)
   const g=(DATA.introGuides||[])[n-1];if(!g||!g.audio)return;
   const a=new Audio(g.audio);introAudio=a;introN=n;
   const b=document.getElementById('ipb'+n);if(b)b.classList.add('playing');
@@ -1619,14 +1623,17 @@ function rowCell(rid,f){const row=document.getElementById('row-'+rid);if(!row)re
   return document.getElementById('c-'+rid+'-'+f);}
 function clearKaraoke(){document.querySelectorAll('.kactive,.kglow,.kpulse').forEach(el=>el.classList.remove('kactive','kglow','kpulse'));}
 function clearKaraokeSoft(){document.querySelectorAll('.kactive,.kglow').forEach(el=>el.classList.remove('kactive','kglow'));}   // between cues: the parallel matrix pulse survives
-function stopRowAudio(){if(rowAudio){rowAudio.ontimeupdate=null;rowAudio.pause();}
-  const pb=document.querySelector('.vbtn.playing');if(pb)pb.classList.remove('playing');
+function stopRowAudio(){const had=!!rowAudio;if(rowAudio){rowAudio.ontimeupdate=null;rowAudio.pause();}
+  if(had){const pb=document.querySelector('.vbtn.playing');if(pb)pb.classList.remove('playing');   // CM-01: tidy shared UI only when its OWN clip stops
   const pr=document.querySelector('tr.voiceon');if(pr)pr.classList.remove('voiceon');
-  document.querySelectorAll('.vprog>b').forEach(b=>b.style.width='0');
-  if(tourScene){closeModal();tourScene=false;}
-  clearKaraoke();capStop();rowAudio=null;rowAudioRid=null;}
+  document.querySelectorAll('.vprog>b').forEach(b=>b.style.width='0');}
+  tourCloseScene();
+  if(had){clearKaraoke();capStop();}rowAudio=null;rowAudioRid=null;}
+function tourCloseScene(){if(!tourScene)return;tourScene=false;const v=document.getElementById('vp');if(!(v&&!v.paused&&!v.ended))closeModal();}   // CM-01: the guide closes ONLY a scene it opened itself, and never while a video plays
+function stopAllAudio(keepVideo){stopIntroGuide();stopRowAudio();stopPageGuide();stopMoveAudio();   // CM-01: ONE central stop, reusing the existing stops; every play path calls it first
+  if(!keepVideo){const v=document.getElementById('vp');if(v&&!v.paused){try{v.pause();}catch(e){}}}}
 function playRowAudio(rid,ev){if(ev)ev.stopPropagation();
-  const same=(rowAudioRid===rid);stopRowAudio();if(same)return;   // click the playing row again -> just stop
+  const same=(rowAudioRid===rid);stopAllAudio();if(same)return;   // click the playing row again -> just stop
   const r=DATA.rows[rid];if(!r||!r.audio)return;
   const a=new Audio(r.audio);rowAudio=a;rowAudioRid=rid;capStart(r.audio);
   const btn=document.querySelector('#row-'+rid+' .vbtn'),tr=document.getElementById('row-'+rid);
@@ -1637,9 +1644,9 @@ function playRowAudio(rid,ev){if(ev)ev.stopPropagation();
     if(prog&&a.duration)prog.style.width=(a.currentTime/a.duration*100).toFixed(1)+'%';
     let idx=-1;for(let k=0;k<cues.length;k++){if(a.currentTime>=cues[k].t)idx=k;else break;}
     if(idx!==lastK){lastK=idx;clearKaraoke();
-      if(tourScene){closeModal();tourScene=false;}   // "come back to the row…" -> the demo scene closes as the narration moves on
+      tourCloseScene();   // CM-01 (closes only the guide's own scene, never a playing video) · "come back to the row…" -> the demo scene closes as the narration moves on
       if(idx>=0){const f=cues[idx].f;
-        if(f==='photo'){openScene(rid);tourScene=true;   // DEMONSTRATE, don't just point: "click the photo to open the scene" -> the tour opens it
+        if(f==='photo'){if(document.getElementById('ov').style.display!=='flex'){openScene(rid);tourScene=true;}   // CM-01: never take over a window the student already has open · DEMONSTRATE, don't just point: "click the photo to open the scene" -> the tour opens it
           const cell=rowCell(rid,'photo');if(cell)cell.classList.add('kactive');}
         else if(f==='info'){document.querySelectorAll('thead.cols .ci').forEach(el=>el.classList.add('kglow'));}
         else if(f==='runbtn'){const rb=document.getElementById('runbtn');if(rb)rb.classList.add('kglow');}
@@ -1649,7 +1656,7 @@ function playRowAudio(rid,ev){if(ev)ev.stopPropagation();
 
 // ---- Part 2 per-risk guide: pop the network open, then play + light up the photo / your-turn slots / Jack Mo / Run button ----
 function playRowAudio2(rid,ev){if(ev)ev.stopPropagation();
-  const same=(rowAudioRid===rid);stopRowAudio();if(same)return;          // re-click the playing row -> just stop
+  const same=(rowAudioRid===rid);stopAllAudio();if(same)return;          // re-click the playing row -> just stop
   const _pp=state.part||1,r=DATA.rows[rid],src=r&&(_pp>=5?r.audio5:_pp===4?r.audio4:_pp===3?r.audio3:r.audio2);if(!r||!src)return;
   if(!p2open[rid]){p2open[rid]=true;renderCompound();}                    // the window pops up under the risk
   const a=new Audio(src);rowAudio=a;rowAudioRid=rid;capStart(src);
@@ -1731,12 +1738,12 @@ DATA.sent["move_P6_liab.mp3"]=[[0.0,0.86,"Alright."],[0.61,4.13,"This is your fo
 DATA.sent["move_P6_impact.mp3"]=[[0.0,0.98,"Alright."],[0.73,4.43,"This is your third move, and it asks for honesty."],[4.18,6.89,"You mitigated the big risks."],[6.64,9.14,"So what is actually left?"],[8.89,15.38,"That leftover is the residual, and it lives in your register's Residual and Band columns."],[15.13,17.77,"Pick your worst one, and cite its code."],[17.52,18.72,"Say R two."],[18.47,20.13,"Then walk it forward."],[19.88,22.31,"Which activity does it hit?"],[22.06,28.15,"Is that activity on the critical path, or does it have float to absorb the slip?"],[27.9,33.12,"If it is on the path, the delay moves your substantial completion date."],[32.87,38.55,"And once the date moves, liquidated damages start counting, in real dollars per day."],[38.3,40.37,"So name the residual."],[40.12,41.79,"Trace it to the finish."],[41.54,43.25,"Put a number on it."],[43.0,46.32,"Open the writing box, and write the honest version."]];
 DATA.sent["move_P6_mit.mp3"]=[[0.0,0.91,"Alright."],[0.66,4.56,"This is your second move, the mitigation plan."],[4.31,5.64,"Here is the question."],[5.39,11.09,"For each high-risk feature you named, what did you actually do to shrink it?"],[10.84,12.22,"Not insurance."],[11.97,13.27,"That comes later."],[13.02,15.99,"This is the proactive work."],[15.74,20.75,"So take a risk, and cite its code, like R one, the shared crane."],[20.5,23.03,"Then say the response type."],[22.78,26.85,"Did you avoid it, reduce it, or mitigate its impact?"],[26.6,28.64,"And then the concrete action."],[28.39,31.93,"For R one, that is a locked daily lift schedule."],[31.68,34.12,"Name the owner, and the stage it lives in."],[33.87,39.33,"Pull each line straight from your Response column, and your six-stage control plan."],[39.08,44.21,"Every action should read as owned work, with a home on the schedule."],[43.96,49.48,"Open the writing box, and give me one owned action for every risk."]];
 var moveAudio=null,moveAudioK=null;
-function stopMoveAudio(){if(moveAudio){moveAudio.ontimeupdate=null;moveAudio.pause();}
+function stopMoveAudio(){var had=!!moveAudio;if(moveAudio){moveAudio.ontimeupdate=null;moveAudio.pause();}
   document.querySelectorAll('.vbtn[data-k]').forEach(function(b){b.classList.remove("playing");var p=b.querySelector('.vprog>b');if(p)p.style.width='0';});
-  document.querySelectorAll(".kactive,.kglow").forEach(function(el){el.classList.remove("kactive","kglow");});
-  if(typeof pgBoxAround==="function")pgBoxAround(null);if(typeof capStop==="function")capStop();moveAudio=null;moveAudioK=null;}
+  if(had){document.querySelectorAll(".kactive,.kglow").forEach(function(el){el.classList.remove("kactive","kglow");});   // CM-01: tidy shared UI only when its OWN clip stops
+  if(typeof pgBoxAround==="function")pgBoxAround(null);if(typeof capStop==="function")capStop();}moveAudio=null;moveAudioK=null;}
 function playMoveGuide(k,ev){if(ev)ev.stopPropagation();
-  var same=(moveAudioK===k);stopMoveAudio();if(typeof stopRowAudio==="function")stopRowAudio();if(typeof stopPageGuide==="function")stopPageGuide();if(same)return;
+  var same=(moveAudioK===k);stopAllAudio();if(same)return;   // CM-01: one voice at a time (also stops an intro guide and pauses a scene video)
   var g=(DATA.moveGuide6||{})[k];if(!g||!g.audio)return;
   var a=new Audio(g.audio);moveAudio=a;moveAudioK=k;if(typeof capStart==="function")capStart(g.audio);
   var btn=document.querySelector('.vbtn[data-k="'+k+'"]');var prog=btn?btn.querySelector('.vprog>b'):null;if(btn)btn.classList.add("playing");
@@ -1773,7 +1780,7 @@ function pgTarget(f){
   if(f==='rail')return document.querySelectorAll('#rail .stg')[(state.part||1)-1];   // the current part's tab
   if(f==='reflected'||f==='rowclick')return document.querySelector('#tbody tr.frzrow td.rid');  // a risk row (Part-2 tour)
   return null;}
-function stopPageGuide(){if(pgAudio){pgAudio.ontimeupdate=null;pgAudio.pause();pgAudio=null;}capStop();
+function stopPageGuide(){const had=!!pgAudio;if(pgAudio){pgAudio.ontimeupdate=null;pgAudio.pause();pgAudio=null;}if(had)capStop();/* CM-01: captions follow the clip that is actually playing */
   document.getElementById('pgbar').classList.remove('playing');
   document.querySelectorAll('.pgglow,.pgnet').forEach(el=>el.classList.remove('pgglow','pgnet'));
   if(typeof pgBoxAround==='function'){pgBoxAround(null);pgClick(null);}
@@ -1825,7 +1832,7 @@ function pgGlow(f){document.querySelectorAll('.pgglow,.pgnet').forEach(el=>el.cl
 function playPageGuide(){
   if(pgAudio){stopPageGuide();return;}                 // click again -> stop
   const pg=curPageGuide();if(!pg||!pg.audio)return;
-  stopRowAudio();if(typeof stopMoveAudio==='function')stopMoveAudio();                                       // never two voices at once
+  stopAllAudio();                                       // never two voices at once (CM-01: also intro guides and the scene video)
   const bar=document.getElementById('pgbar');bar.classList.add('playing','pgseen');
   state['pgSeen'+pgKey()]=true;persist();
   const a=new Audio(pg.audio);pgAudio=a;const fill=document.getElementById('pgfill');capStart(pg.audio);
@@ -1848,7 +1855,7 @@ document.getElementById('pgx').onclick=()=>{stopPageGuide();state['pgHidden'+pgK
 
 // ---- scene / video / pdf modal ----
 let curMob=null;
-function openScene(rid){const r=DATA.rows[rid],sc=DATA.scenes[r.photo];curMob=r.photo;
+function openScene(rid){tourScene=false;const r=DATA.rows[rid],sc=DATA.scenes[r.photo];curMob=r.photo;/* CM-01: a window the student opens is theirs; the row guide re-marks only its own demo */
   document.getElementById('mtitle').textContent=sc.title+' · '+r.photo;
   document.getElementById('mbody').innerHTML=`<div class="sceneview">
     <div><img src="${sc.img}" onclick="zoom('${r.photo}')">
@@ -1862,20 +1869,21 @@ function openScene(rid){const r=DATA.rows[rid],sc=DATA.scenes[r.photo];curMob=r.
   document.getElementById('ov').style.display='flex';
 }
 let vid=null,curCues=[];
-function showVideo(mob){const sc=DATA.scenes[mob];curCues=sc.transcript||[];
+function showVideo(mob){tourScene=false;const sc=DATA.scenes[mob];curCues=sc.transcript||[];/* CM-01: the student took over this window */
   document.getElementById('mtitle').textContent=sc.title+' · '+mob+' — Jack Mo reads it';
   document.getElementById('mbody').innerHTML=`<div class="vidview">
     <div class="vwrap"><video id="vp" controls autoplay src="${sc.clip}"></video></div>
     <div class="tscript" id="ts"><h4>Narration</h4>${curCues.map((c,i)=>`<p data-i="${i}" onclick="seek(${c.a})">${esc(c.t)}</p>`).join('')}</div></div>`;
   vid=document.getElementById('vp');
   vid.addEventListener('timeupdate',syncCues);
+  vid.addEventListener('play',()=>stopAllAudio(true));   // CM-01: the video starting (autoplay, its own controls, a transcript line) silences every narration
 }
 function syncCues(){const t=vid.currentTime;let act=-1;for(let i=0;i<curCues.length;i++){if(t>=curCues[i].a&&t<curCues[i].b){act=i;break;}}
   document.querySelectorAll('#ts p').forEach(p=>{const on=+p.dataset.i===act;p.classList.toggle('on',on);if(on)p.scrollIntoView({block:'center',behavior:'smooth'});});}
 function seek(t){if(vid){vid.currentTime=t;vid.play();}}
-function showPDF(mob){const sc=DATA.scenes[mob];document.getElementById('mtitle').textContent=sc.title+' · '+mob+' — Worked example';
+function showPDF(mob){tourScene=false;const sc=DATA.scenes[mob];document.getElementById('mtitle').textContent=sc.title+' · '+mob+' — Worked example';
   document.getElementById('mbody').innerHTML=`<div class="pdfview"><iframe src="${sc.pdf}"></iframe></div>`;}
-function closeModal(){const v=document.getElementById('vp');if(v){try{v.pause();}catch(e){}}document.getElementById('ov').style.display='none';}
+function closeModal(){tourScene=false;const v=document.getElementById('vp');if(v){try{v.pause();}catch(e){}}document.getElementById('ov').style.display='none';}
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal();});
 function zoom(mob){document.getElementById('lbimg').src=DATA.scenes[mob].img;document.getElementById('lb').style.display='flex';}
 
@@ -1894,13 +1902,15 @@ function updatePinRow(){const row=document.getElementById('pinrow'),lab=document
     hint.textContent='This ID has saved work but no PIN yet — set one now so nobody on a shared computer can open it as you.';}
   else{lab.textContent='Create a PIN for this ID (recommended)';
     hint.textContent='On a shared or lab computer, your PIN keeps other students from opening your work under your name. Leave blank to skip.';}}
-document.getElementById('grp').addEventListener('change',e=>{state.grp=e.target.value;state.analyzed=false;selectSlot();updEnter();updatePinRow();});
-document.getElementById('tm').addEventListener('change',e=>{state.tm=e.target.value;state.analyzed=false;selectSlot();updEnter();updatePinRow();});
-['sem','yr','cls'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{state[id]=e.target.value;state.analyzed=false;selectSlot();updEnter();updatePinRow();}));
+function beginIdSwitch(){if(state.entered&&!idSwitching){syncCurrentSlot();idSwitching=true;idCommitted={grp:state.grp,tm:state.tm,sem:state.sem,yr:state.yr,cls:state.cls};}}   // CM-03: ANY seat change after entry (also via Project brief) is a guarded switch, exactly like "change team member"
+document.getElementById('grp').addEventListener('change',e=>{beginIdSwitch();state.grp=e.target.value;state.analyzed=false;selectSlot();updEnter();updatePinRow();});
+document.getElementById('tm').addEventListener('change',e=>{beginIdSwitch();state.tm=e.target.value;state.analyzed=false;selectSlot();updEnter();updatePinRow();});
+['sem','yr','cls'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{beginIdSwitch();state[id]=e.target.value;state.analyzed=false;selectSlot();updEnter();updatePinRow();}));
 // ---- onboarding screen flow (brief -> Jack Mo -> identity -> commit) ----
 const SCRS=['scr-overview','scr-welcome','scr-jackmo','scr-identity'];
 function showScreen(id){if(typeof stopIntroGuide==='function')stopIntroGuide();
-  SCRS.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));if(id)window.scrollTo(0,0);}
+  SCRS.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));if(id)window.scrollTo(0,0);
+  const _w=document.querySelector('.wrap');if(_w)_w.inert=!!id;}   // CM-03: while an onboarding / identity screen is up, the seat behind it can't be reached by keyboard or screen reader
 function refreshScrx(){document.querySelectorAll('.scrx').forEach(b=>b.style.display=state.entered?'inline-block':'none');}
 function fillSiteGallery(){const g=document.getElementById('sitegal');if(!g||!DATA.scenes)return;
   g.innerHTML=Object.keys(DATA.scenes).sort().map(m=>`<button class="th" onclick="zoom('${m}')"><img src="${DATA.scenes[m].img}" alt=""><span>${esc(DATA.scenes[m].title)}</span></button>`).join('');}
@@ -1938,7 +1948,7 @@ document.getElementById('enterws').onclick=()=>{if(!state.grp||!state.tm)return;
   renderRail();refreshFinishLabel();selectSlot();refreshPageBar();window.scrollTo(0,0);};
 document.querySelectorAll('.scrx').forEach(b=>b.onclick=()=>{
   if(idSwitching&&idCommitted){state.grp=idCommitted.grp;state.tm=idCommitted.tm;   // backing out of a half-finished switch -> return to the committed identity untouched
-    state.sem=idCommitted.sem||state.sem;state.yr=idCommitted.yr||state.yr;state.cls=idCommitted.cls||state.cls;
+    state.sem=idCommitted.sem;state.yr=idCommitted.yr;state.cls=idCommitted.cls;   // CM-03: back out to EXACTLY the committed seat (a legacy seat has no semester/class)
     ['grp','tm','sem','yr','cls'].forEach(id=>{document.getElementById(id).value=state[id]||'';});
     loadSlot(slotKeyOf(state.grp,state.tm));idSwitching=false;idCommitted=null;
     renderRail();refreshFinishLabel();selectSlot();refreshPageBar();}
