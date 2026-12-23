@@ -73,7 +73,7 @@ header.top .row{display:flex;align-items:center;gap:14px;justify-content:space-b
 .foot{color:var(--grey);font-size:12px;text-align:center;padding:20px 0}
 @media(max-width:820px){.grid2{grid-template-columns:1fr}.pirow{grid-template-columns:1fr 1fr}.cover h1{font-size:31px}}
 </style></head><body><div id="app"></div><script src="jspdf.umd.min.js"></script><script>
-const KEY="cm3400_part6_v1", GPT_URL="https://chatgpt.com/g/g-6a4dad32d908819187587b8c38626c41-narrative-assessor";
+const KEY="cm3400_part6_v1";
 const app=document.getElementById("app");
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function newRisk(){return{id:"",feature:"",cause:"",event:"",cons:"",P:"",I:"",score:"",band:"",resp:""}}
@@ -150,7 +150,7 @@ function regRows(){return S.risks.filter(function(r){return r&&(r.feature||r.cau
 // ---- render ----
 function render(){window.scrollTo(0,0);if(!S.started||!(S.name&&S.name.trim()))return cover();
   if(S.step===0)return pgObjective();if(S.step===1)return pgRisks();if(S.step===2)return pgDraft();return pgFinish()}
-function shell(step,inner){const labels=["The objective","Your 5 risks","Write it","PDF + Assessor"];
+function shell(step,inner){const labels=["The objective","Your 5 risks","Write it","Check + submit"];
   app.innerHTML='<header class="top"><div class="wrap row"><div class="a2"><span class="mk">A<sup>2</sup></span><span class="nm">A² LEARNING STUDIO</span></div>'+
     '<div class="steps">'+labels.map(function(l,i){return '<span class="st '+(i===step?"on":(i<step?"done":""))+'">'+(i+1)+". "+esc(l)+'</span>'}).join("")+'</div></div></header>'+
     '<div class="page"><div class="wrap">'+inner+'</div></div>'+
@@ -163,7 +163,7 @@ function cover(){const resume=(S.step>0||S.name);
     '<div class="namebox"><label>Your name</label><input type="text" id="nm" placeholder="Last name, First name" value="'+esc(S.name)+'">'+
       '<label style="margin-top:10px">Your project</label><input type="text" id="pj" placeholder="Midtown Medical Office Building" value="'+esc(S.project||"")+'"></div>'+
     '<button class="btn-amber" id="go">'+(resume?"Resume ▶":"Begin ▶")+'</button>'+
-    '<div class="how">Four steps: the objective → load your five biggest risks (your Part-5 file) → write the four moves → download your PDF and get scored by the <b>Narrative Assessor</b> (up to 3 attempts, automatic Score Sheet). You submit BOTH PDFs to D2L. Work saves in this browser automatically.</div>'+
+    '<div class="how">Four steps: the objective → load your five biggest risks (your Part-5 file) → write the four moves → check your draft with the rubric and download your PDF. You submit that one PDF to D2L. Work saves in this browser automatically.</div>'+
   '</div></section>';
   document.getElementById("go").onclick=function(){const nm=document.getElementById("nm").value.trim();if(!nm){document.getElementById("nm").focus();return}
     S.name=nm;S.project=document.getElementById("pj").value.trim()||"Midtown Medical Office Building";S.started=true;save();render()}}
@@ -175,7 +175,7 @@ function pgObjective(){shell(0,'<div class="card"><div class="kicker">Step 1 · 
     '<p class="mut">A strong narrative makes four moves:</p>'+
     CRIT.map(function(c,i){return '<div style="margin:7px 0"><b>'+(i+1)+". "+esc(c[0])+'</b> <span class="mut">— '+esc(c[1])+'</span></div>'}).join("")+
     '<h3>How you are graded (6 points)</h3>'+
-    '<p class="mut">Your grade comes from the <b>Narrative Assessor</b> — a ChatGPT coach built for this course that scores with EXACTLY this rubric, gives you a full learning guide, and automatically issues a <b>Score Sheet PDF</b> with a verification code. You get <b>3 scored attempts</b>; your best counts. Step 4 hands you to it.</p>'+
+    '<p class="mut">Your instructor grades your narrative with EXACTLY this rubric. Use it to check your own draft before you submit.</p>'+
     '<div class="rub">'+'<div class="rr"><div class="rc">Criterion</div><div class="rp">Pts</div></div>'+RUBRIC.map(function(x){return '<div class="rr"><div class="rc">'+esc(x[0])+'</div><div class="rp">'+x[1]+'</div></div>'}).join("")+'</div>'+
     '<div class="nav"><span></span><button class="btn-primary" id="next">Load my risks ▶</button></div></div>');
   document.getElementById("next").onclick=function(){S.step=1;save();render()}}
@@ -224,10 +224,10 @@ function pgRisks(){shell(1,'<div class="card"><div class="kicker">Step 2 · your
   document.getElementById("next").onclick=function(){S.step=2;save();render()}}
 function pgDraft(){shell(2,'<div class="two"><div>'+
     '<div class="card"><div class="kicker">Step 3 · the four moves</div><h2>Write your narrative</h2>'+
-      '<p class="mut">Four boxes, four moves. A worked example sits under each — match its depth, in your own words, grounded in YOUR five risks. The Assessor will check that every claim traces back to your register.</p>'+
+      '<p class="mut">Four boxes, four moves. A worked example sits under each — match its depth, in your own words, grounded in YOUR five risks. Your instructor will check that every claim traces back to your register.</p>'+
       '<div id="narr"></div><div class="saved" id="saved"></div>'+
       '<div class="nav"><button class="btn-ghost" id="back">◀ Back</button><button class="btn-primary" id="next">Finish — PDF &amp; scoring ▶</button></div></div></div>'+
-    '<div><div class="card"><div class="kicker">The rubric (the Assessor scores with exactly this)</div><div class="rub" id="rub"></div>'+
+    '<div><div class="card"><div class="kicker">The rubric (your instructor grades with exactly this)</div><div class="rub" id="rub"></div>'+
       '<div class="note">Tips that earn points: name real scopes, name the policy or bond that answers each risk, put numbers on the schedule impact (days, float, LDs), and pair every response type with a concrete action. Generic sentences that fit any project earn nothing.</div></div></div></div>');
   const host=document.getElementById("narr");
   const NF=[["feat","Opening — the high-risk features of work"],["liab","Liability &amp; insurance"],["impact","Impact on the completion date"],["mit","The mitigation plan"]];
@@ -243,20 +243,19 @@ function pgDraft(){shell(2,'<div class="two"><div>'+
   document.getElementById("next").onclick=function(){S.step=3;save();render()}}
 function pgFinish(){shell(3,
     '<div class="card"><div class="kicker">Step 4a · your narrative PDF</div><h2>Download your narrative</h2>'+
-    '<p class="mut">This produces your <b>Part-6 narrative PDF</b> — your four moves plus your five-risk register as a table, with your name and date. It is the file the Assessor scores AND one of the two files you submit to D2L.</p>'+
+    '<p class="mut">This produces your <b>Part-6 narrative PDF</b> — your four moves plus your five-risk register as a table, with your name and date. It is the one file you submit to D2L.</p>'+
     '<div class="actions"><button class="btn-amber" id="dl">\u{1F4C4} Download my narrative PDF</button><button class="btn-ghost" id="back">◀ Back to editing</button></div>'+
     '<div class="note" id="note" style="display:none"></div></div>'+
-    '<div class="gpt"><div class="kicker" style="color:#5B44A6">Step 4b · get scored (this is your grade)</div>'+
-    '<h3>Take your PDF to the Narrative Assessor</h3>'+
-    '<div class="qrbox"><img alt="QR code to the Narrative Assessor" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQMAAADf3OiLAAAABlBMVEUTJDv///8z8BmMAAAB3UlEQVR42u1ZQY4DIQyLlgfwpHydJ/EAJBbbYSrtobdVZamjOVC4eILjOGnst8+K7/k/n884T9sjItvEYvWxZ2I3cv3E++fT5wd/nu9o94Ma3hGdO9MDPyOfQNsP6LGJHHfhhD8Qc2KOPnALZvjz0ObkwiH/CjLKB7/QLv0kf5YT/6k/M/+8NvqjB8opzmARpBAuwoP/kP2GagDY2O2bmxb4A7ApmKR9FTJlgUn+IvhB5YEKbS6oSxbxZ+TpGfqW+J991LLpkb8U/5LQplzm6xJ/lq3SfFaB8hIm/GeoQf4o2wYLupUaNvqjtEXMYT6x0C0Y8F9uDclbuTCl/+mh/+Q8swCFjCwa7bkOj/xN5ey1nUxhFjIT/sdSIdMVoArgQ1z0f5f+JL0o+S9H6sT/pHiieVflNeK/claNQCG/1shCPyk7ecUf+g/kwdeCP8hWhZ3+vw81Xy7zH1UuqBCRw4vSRZj0L7lUakmY6h/pf5ZL/MtF0Lbd4WHz6b+qbaQFbY+LcOl/a/6g4eHW/Eq1zEX/H7bQc45W88+0mr9lCVENQo3in8/kvz3+30v/a1pCwaSXQAvg4j9f8Vf/xY6YU1yr/18U86NCLxZZzZ/v5IdXcKuYz/z5+//mZ85/AaYXQ4/fpJ38AAAAAElFTkSuQmCC">'+
-    '<div style="flex:1;min-width:260px"><ol>'+
-      '<li><b>Open the Narrative Assessor</b> — scan the QR with your phone to grab the link, but do the work on your computer: <a href="'+GPT_URL+'" target="_blank" rel="noopener" style="color:#5B44A6;font-weight:700">chatgpt.com → Narrative Assessor</a> (a free ChatGPT account works).</li>'+
-      '<li><b>Upload the PDF you just downloaded</b> and say: “Please score my narrative.”</li>'+
-      '<li>It scores you on the exact rubric above and <b>automatically gives you a Score Sheet PDF</b> — with a full learning guide (what’s working, what to improve, per criterion) and a <b>verification code</b>.</li>'+
-      '<li><b>Revise and re-upload up to 3 times.</b> Each attempt gets a fresh Score Sheet; your best score counts.</li>'+
-      '<li>When you’re happy: <b>submit BOTH PDFs to the D2L Part-6 assignment</b> — (1) this narrative PDF and (2) your latest Score Sheet.</li>'+
-    '</ol></div></div>'+
-    '<div class="warn"><b>Academic integrity:</b> the Assessor coaches — it will not write your narrative, and your instructor validates every Score Sheet’s verification code. An altered or missing code means the score cannot be credited. Use your own words; the skill is the point — you will need it again in CM 4900.</div></div>');
+    '<div class="gpt"><div class="kicker" style="color:#5B44A6">Step 4b · check, then submit</div>'+
+    '<h3>Check your draft with the rubric, then upload one PDF</h3>'+
+    '<ol>'+
+      '<li><b>Go back to editing</b> and read your draft against each line of the rubric beside it.</li>'+
+      '<li><b>Revise</b> any move that misses a rubric line, and cite every risk by its code, such as (R1).</li>'+
+      '<li><b>Download your PDF again</b> so you have the latest version.</li>'+
+      '<li><b>Upload that one PDF</b> to the D2L Part 6 assignment. Your instructor sets your grade.</li>'+
+    '</ol>'+
+    '<p class="mut">The Narrative Assessor and its Score Sheet are retired. You no longer need a Score Sheet or a verification code.</p></div>'+
+    '<div class="warn"><b>Academic integrity:</b> use your own words. The skill is the point — you will need it again in CM 4900.</div>');
   document.getElementById("back").onclick=function(){S.step=2;save();render()};
   document.getElementById("dl").onclick=function(){makePDF(this)}}
 function nowStr(){try{return new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}catch(e){return ""}}
@@ -294,7 +293,7 @@ async function makePDF(btn){if(!window.jspdf){alert("PDF tool not loaded — che
         for(var li=0;li<lines.length;li++)doc.text(lines[li],cx,y+12+li*10,{align:al})});
       doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.line(M,y+rowH,W-M,y+rowH);y+=rowH});
     foot();doc.save("Part6_Narrative_"+(S.name||"student").replace(/[^a-z0-9]+/gi,"_")+".pdf");
-    var n=document.getElementById("note");if(n){n.style.display="block";n.textContent="Downloaded ✓  Now take it to the Narrative Assessor below — then submit BOTH PDFs to D2L."}
+    var n=document.getElementById("note");if(n){n.style.display="block";n.textContent="Downloaded ✓  Check it with the rubric, then submit this one PDF to D2L."}
   }catch(e){alert("Could not build PDF: "+e.message)}
   btn.disabled=false;btn.innerHTML=old}
 render();
