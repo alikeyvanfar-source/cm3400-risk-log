@@ -433,8 +433,8 @@
   <span class="asummary" id="asummary"></span>
   <button class="btn sm" id="undoBtn" title="Undo your last change (Ctrl+Z) — steps back through your own edits this session." disabled>↶ Undo</button>
   <button class="btn sm" id="redoBtn" title="Redo (Ctrl+Y) — steps forward again." disabled>↷ Redo</button>
-  <button class="btn primary sm" id="save" title="Save your work to D2L (and this browser) so it's here when you return. The app also auto-saves as you go.">Save</button>
-  <button class="btn finish" id="finish" title="Run analysis first to unlock this. You can submit even if a flagged item or two remains — you'll get a confirmation noting any unresolved items before it's final." disabled>✓ Finish Part 1</button>
+  <button class="btn primary sm" id="save" title="Save your work in this browser so it's here when you return. The app also auto-saves as you go.">Save</button>
+  <button class="btn finish" id="finish" title="Run analysis first to unlock this. You can finish even if a flagged item or two remains — you'll get a confirmation noting any unresolved items before it's final." disabled>✓ Finish Part 1</button>
   <div class="bar"><i id="barfill"></i></div>
   <span class="sepv"></span>
   <button class="btn sm" id="expjson" title="Download your work as a small .json file. Later, use ⬆ Restore to load it back — handy to move your work to another computer or keep a safety copy.">⬇ Backup (.json)</button>
@@ -534,6 +534,7 @@
       style="width:130px;padding:8px 10px;font-size:16px;letter-spacing:3px;border:1px solid #5a6c82;border-radius:6px;background:#0f1d30;color:#fff">
     <p id="pinhint" style="font-size:12px;color:#aebccb;margin:7px 0 0"></p>
   </div>
+  <p id="seatrestore">Started on another computer? <button type="button" class="lnk" onclick="document.getElementById('fileimp').click()">⬆ Restore my backup (.json)</button> and skip this page.</p>
   <p>Your assignment: <b>2 risks are handed to you</b> (just classify them), <b>2 come with a Jack Mo clue</b>, and <b>1 you find yourself</b> — five risks in all.</p>
   <p style="font-size:13px;color:#aebccb">⚠ Make sure this matches your <b>real team-membership assignment posted in D2L</b> — your work saves under this ID, and your instructor grades it by team member.</p>
   <div style="background:rgba(224,90,80,.14);border-left:4px solid #E05A50;border-radius:8px;padding:11px 14px;margin:12px 0 0;font-size:13px;line-height:1.5">
@@ -541,7 +542,7 @@
     Use the <b>same browser on the same computer</b> for the whole project — all six parts, all semester.
     Do <b>not</b> work in incognito / private mode (it forgets everything when the window closes), and do <b>not</b> clear
     your browser's <b>cookies / site data</b> — that erases your saved work. (Clearing history alone is harmless.)<br>
-    <span style="color:#aebccb">Your safety net: a <b>Backup (.json)</b> downloads automatically every time you submit a part — keep those files.
+    <span style="color:#aebccb">Your safety net: a <b>Backup (.json)</b> downloads automatically every time you finish a part — keep those files.
     If you ever must switch computers, <b>⬆ Restore (.json)</b> at the bottom of the workspace brings your whole seat back.</span>
   </div>
   <p style="margin:12px 0 0"><button class="lnk" id="dlid" disabled style="font-size:13.5px">⬇ Save my ID card (.txt)</button>
@@ -549,8 +550,8 @@
   <div class="scrnav"><button class="bigbtn ghost" id="id2jm">← Back</button><button class="bigbtn" id="enterws" disabled>Enter my workspace →</button></div>
 </div></div>
 
-<div class="ov" id="ov"><div class="modal"><div class="mh"><h3 id="mtitle"></h3><button class="x" onclick="closeModal()">×</button></div><div class="mb" id="mbody"></div></div></div>
-<div class="doneov" id="doneov"><div class="card"><div class="ck">✓</div><h2 id="donehdr">Part 1 submitted</h2><p id="donemsg"></p>
+<div class="ov" id="ov"><div class="modal"><div class="mh"><h3 id="mtitle"></h3><button class="x" onclick="closeModal()" aria-label="Close" title="Close (Esc)">×</button></div><div class="mb" id="mbody"></div></div></div>
+<div class="doneov" id="doneov"><div class="card donecard"><div class="ck">✓</div><h2 id="donehdr">Part 1 finished</h2><p id="donemsg"></p>
   <div id="nextnote" style="display:none;font-size:13px;background:rgba(255,255,255,.13);border-radius:8px;padding:10px 14px;margin:4px 0 14px;line-height:1.45"></div>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px">
     <button class="btn primary" id="gonext">Continue to Part 2 →</button>
@@ -559,8 +560,8 @@
   <div id="gocaveat" style="font-size:12px;color:#bfe3d6;margin:9px auto 0;max-width:440px;line-height:1.45"></div>
   <div style="margin-top:12px"><a href="#" id="goback" style="color:#bfe3d6;font-size:12px;text-decoration:underline">or go back and review my log</a></div>
 </div></div>
-<div class="doneov" id="confirmov"><div class="card" style="background:#fff;color:var(--ink);max-width:510px;text-align:left;border-radius:12px;overflow:hidden;padding:0"><div id="confirmhdr" style="background:var(--navy);color:#fff;padding:14px 20px;font:700 19px Georgia,serif">Finish Part 1?</div><div style="padding:18px 22px;font-size:14.5px;line-height:1.55" id="confirmmsg"></div><div style="padding:0 22px 20px;display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="confirmCancel">Keep working</button><button class="btn finish" id="confirmSubmit">Submit Part 1</button></div></div></div>
-<div class="lightbox" id="lb" onclick="this.style.display='none'"><img id="lbimg" src=""></div>
+<div class="doneov" id="confirmov"><div class="card" style="background:#fff;color:var(--ink);max-width:510px;text-align:left;border-radius:12px;overflow:hidden;padding:0"><div id="confirmhdr" style="background:var(--navy);color:#fff;padding:14px 20px;font:700 19px Georgia,serif">Finish Part 1?</div><div style="padding:18px 22px;font-size:14.5px;line-height:1.55" id="confirmmsg"></div><div style="padding:0 22px 20px;display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="confirmCancel">Keep working</button><button class="btn finish" id="confirmSubmit">Finish Part 1</button></div></div></div>
+<div class="lightbox" id="lb" onclick="this.style.display='none'"><img id="lbimg" alt="Scene photo, full size"></div>
 <div id="capbar"><span class="cap-prev"></span><span class="cap-cur"></span></div>
 <div id="faqov" style="display:none;position:fixed;inset:0;background:rgba(15,25,40,.6);z-index:88;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 14px">
  <div style="background:#FBFAF7;border-radius:12px;max-width:880px;width:100%;box-shadow:0 16px 60px rgba(0,0,0,.5);overflow:hidden">
@@ -575,30 +576,31 @@
   <details><summary>Which semester, class, Group and Team-member ID do I pick?</summary><p>Exactly what's posted in D2L: your semester and year, your class code (W sections are online), and your Group + Team-member ID from the group file. Your work saves under this full identity and your instructor grades by it. Every download (backup, Excel) records all of it — including your PIN — so you can always recover what you picked. Wrong seat? Part 1 → <b>↻ change team member</b> and fix it before you do real work.</p></details>
   <details><summary>What is the PIN for? What if I forget it?</summary><p>The PIN protects your ID on a shared or lab computer, so another student can't open your work under your name. You create it the first time you enter. Forgot it? <b>Restore your own backup file</b> (⬆ Restore .json at the bottom) — that reclaims your ID — or ask your instructor. Tip: on the identity page, press <b>⬇ Save my ID card</b> — it downloads everything you picked, including the PIN you typed.</p></details>
   <details><summary>Someone else's work shows up when I open the app.</summary><p>You're on a shared computer and the last student didn't switch out. Go to <b>Part 1 → ↻ change team member</b>, pick your own Group and ID, and enter. Your own progress — including which part you were on — comes back with it.</p></details>
-  <details><summary>The Part 2–5 tabs are locked.</summary><p>That's the design: each part unlocks when you <b>submit the one before it</b>. Finish and submit Part 1, and Part 2 opens (once its module is open in D2L too).</p></details>
+  <details><summary>The Part 2–6 tabs are locked.</summary><p>That's the design: each part unlocks when you <b>finish the one before it</b>. Finish Part 1 and Part 2 opens, and so on up to Part 6. Start a part only when its module is open in D2L.</p></details>
 
   <p class="faqsec">Working through the parts</p>
-  <details><summary>What am I doing in each part?</summary><p><b>Part 1 · IDENTIFY</b> — build your five risk rows (cause → event → consequence, plus category, owner, trigger). <b>Part 2 · COMPOUND</b> — give each risk 3 parallel causes and 3 parallel effects. <b>Part 3 · ASSESS</b> — rate every row 1–5 in each project phase; score and band calculate themselves. <b>Part 4 · RESPOND</b> — choose a response type, action, and residual for every row, driven by the ratings. <b>Part 5 · CONTROL</b> — audit the auto-calculated stage-by-stage control plan, and change any stage you can defend.</p></details>
+  <details><summary>What am I doing in each part?</summary><p><b>Part 1 · IDENTIFY</b> — build your five risk rows (cause → event → consequence, plus category, owner, trigger). <b>Part 2 · COMPOUND</b> — give each risk 3 parallel causes and 3 parallel effects. <b>Part 3 · ASSESS</b> — rate every row 1–5 in each project phase; score and band calculate themselves. <b>Part 4 · RESPOND</b> — choose a response type, action, and residual for every row, driven by the ratings. <b>Part 5 · CONTROL</b> — audit the auto-calculated stage-by-stage control plan, and change any stage you can defend. <b>Part 6 · NARRATE</b> — turn your register into a Project Risk &amp; Safety Narrative in four moves: the high-risk features, your mitigation plan, the effect on the completion date, and what you transfer. Write about half a page for each move.</p></details>
   <details><summary>The first rows are frozen and I can't edit them.</summary><p>Those are <b>worked examples</b> — model answers to learn from. Read them, copy the <i>thinking</i>, then do your own rows (marked <b>your turn</b>). Your last risk has no worked rows at all: that one is fully yours.</p></details>
   <details><summary>The dropdown doesn't have the answer I want.</summary><p>For the subjective cells (cause, event, consequence, parallels, response actions) scroll to the bottom of the dropdown and pick <b>✍ Write my own…</b> — type your wording and it goes into the cell. The analysis will mark it "your own wording": it can't check it against the scene, so be ready to defend it.</p></details>
-  <details><summary>Why does the dropdown go blank after I pick something?</summary><p>By design — your chosen value shows as the cell text, and the dropdown stays empty, ready for a re-pick. To change an answer, just pick again. <b>↩ Undo</b> steps back through this session.</p></details>
+  <details><summary>Why does the dropdown say “Change…” after I pick something?</summary><p>Your answer is saved. It shows as the text under the dropdown. To change it, open the dropdown and pick again. <b>↩ Undo</b> steps back through this session.</p></details>
   <details><summary>In Part 5, can I change what the grid calculated?</summary><p>Yes — that's the point. Click any stage and set the truer state. Your change keeps an <b>orange ring</b> and Run analysis will ask you to defend it. A changed stage is fine; an unexplained one is not.</p></details>
 
   <p class="faqsec">Voice guides &amp; Jack Mo</p>
-  <details><summary>What are the ▶ buttons on the rows?</summary><p>Each risk row has its own <b>voice guide</b> — it walks you through exactly that row's job, lighting up each thing it talks about. The green banner at the top plays a tour of the whole page. Start every part by playing them.</p></details>
+  <details><summary>What are the ▶ buttons on the rows?</summary><p>Each risk row has its own <b>voice guide</b> — it walks you through exactly that row's job, lighting up each thing it talks about. The green banner at the top plays a tour of the whole page. Start every part by playing them. While a guide speaks, a player bar sits at the bottom of the screen: pause or resume, go back 10 seconds, drag to any point, change the speed, hide the captions, or stop it.</p></details>
   <details><summary>The voice guide doesn't play / has no sound.</summary><p>Click somewhere on the page first (browsers block audio before the first click), check your volume and tab-mute (right-click the browser tab), and try again. Still silent? Reload the page — your work is saved.</p></details>
   <details><summary>Who is Jack Mo and what can I ask him?</summary><p>Jack Mo is the project's AI project manager — scan or click the QR at the top of the page. On the page that opens, select <b>Chat with Jack Mo</b> and sign in with your KSU account. The first time only, select <b>Add</b>. Ask him about the <i>project</i>: causes, ratings, response logic, "is my reasoning sound?". He coaches with questions; he will never fill a cell for you, and platform questions (saving, submitting) belong here, not with him.</p></details>
 
   <p class="faqsec">Saving, backups &amp; moving computers</p>
-  <details><summary>Where is my work saved?</summary><p>Automatically, on every change — to D2L when you launched from there, otherwise to this browser on this computer. The "✓ saved to…" note at the bottom tells you which. Browser saves live in <i>that browser on that computer</i> — use the SAME browser on the SAME computer all semester. Don't work in incognito/private mode, and don't clear cookies / site data (that erases saved work; clearing history alone is harmless). Switching computers = restore your backup file.</p></details>
-  <details><summary>How do I move my work to another computer?</summary><p><b>⬇ Backup (.json)</b> on computer A, then <b>⬆ Restore (.json)</b> on computer B. The backup carries everything — all parts, your progress, your ID. A backup also downloads automatically every time you submit a part.</p></details>
-  <details><summary>I lost my work!</summary><p>First: same computer, same browser, same Group + Team-member ID? Enter those and it should reappear. If not, <b>⬆ Restore</b> your latest backup .json (check your Downloads folder — every submit saved one automatically). That file is your safety net.</p></details>
+  <details><summary>Where is my work saved?</summary><p>In this browser on this computer, automatically, on every change. It is <b>not</b> saved to D2L. Use the SAME browser on the SAME computer all semester. Don't work in incognito/private mode, and don't clear cookies / site data (that erases saved work; clearing history alone is harmless). The note at the bottom of the page tells you when you have new work that is not in your backup file yet: press <b>⬇ Backup (.json)</b> and keep the file somewhere safe.</p></details>
+  <details><summary>How do I move my work to another computer?</summary><p>Press <b>⬇ Backup (.json)</b> on the first computer. On the new one, go to the <b>Take your seat</b> page and choose <b>⬆ Restore my backup</b> (or press <b>⬆ Restore (.json)</b> at the bottom of the workspace). The backup carries everything — all parts, your progress, your ID. A backup also downloads automatically every time you finish a part.</p></details>
+  <details><summary>I lost my work!</summary><p>First: same computer, same browser, same Group + Team-member ID? Enter those and it should reappear. If not, <b>⬆ Restore</b> your latest backup .json (check your Downloads folder — one is saved every time you finish a part). That file is your safety net.</p></details>
 
   <p class="faqsec">Run analysis &amp; submitting</p>
   <details><summary>Run analysis flagged my answer — is it wrong?</summary><p>Not necessarily. The analysis checks your work against the scene and the method rules, and flags what looks off — as a <b>question, not a verdict</b>. If you can defend your answer, you may keep it; you'll confirm before submitting. Click any flagged item to jump to its cell.</p></details>
-  <details><summary>Can I change answers after submitting a part?</summary><p>You can still edit, and your <i>latest</i> state goes with each later part's submission and exports — but the recorded action report for a part is written when you submit it. Treat submit as "done with this part."</p></details>
-  <details><summary>What exactly is graded?</summary><p>Each submitted part records a completion point plus a full <b>action report</b> — every answer you gave and what the analysis said — to D2L (or into your backup file). Your instructor sees process, not just answers.</p></details>
-  <details><summary>What are the Excel / Backup buttons at the bottom?</summary><p><b>⬇ Excel (.xlsx)</b> — your whole register so far, every part, in the same layout as the group register file. <b>⬇ Backup (.json)</b> / <b>⬆ Restore (.json)</b> — your save file. Everything also auto-downloads at each submit.</p></details>
+  <details><summary>Can I change answers after submitting a part?</summary><p>You can still edit, and your <i>latest</i> work goes into the next Backup and Excel you download. If you change a part you already uploaded, upload the new files too. Treat Finish as "done with this part."</p></details>
+  <details><summary>How do I submit a part?</summary><p>Press <b>✓ Finish</b>, then upload the files yourself to the project assignment in D2L. The app does not send them for you. <b>Part 1:</b> three files — your ID card (MyID_….txt), your Backup (RiskLog_….json) and your Excel (RiskLog_….xlsx). <b>Parts 2–5:</b> two files — your Backup and your Excel. <b>Part 6:</b> one file — your narrative PDF.</p></details>
+  <details><summary>What exactly is graded?</summary><p><b>Parts 1–5</b> are worth <b>2 points each</b>, for completion, from the files you upload to D2L. Your backup file includes a full <b>action report</b> — every answer you gave and what the analysis said — so your instructor sees process, not just answers. <b>Part 6</b> is worth <b>6 points</b>. Your instructor grades it with the rubric shown in Part 6.</p></details>
+  <details><summary>What are the Excel / Backup buttons at the bottom?</summary><p><b>⬇ Excel (.xlsx)</b> — your whole register so far, every part, in the same layout as the group register file. <b>⬇ Backup (.json)</b> / <b>⬆ Restore (.json)</b> — your save file. Both also download automatically when you finish a part.</p></details>
 
   <p class="faqsec">Troubleshooting</p>
   <details><summary>The page looks cut off / I have to scroll sideways.</summary><p>The register is wide by design. On a smaller screen, scroll horizontally inside the table, or zoom the browser out one step (Ctrl + minus).</p></details>
@@ -657,7 +659,18 @@ function loadSlot(k,newPin){state.slots=state.slots||{};const fresh=!state.slots
   if(fresh&&newPin)s.pin=newPin;
   SLOTKEYS.forEach(key=>s[key]=state[key]);}
 function persist(){syncCurrentSlot();cloudSync('work');const b=JSON.stringify(state);const how=scormSet(b)?'D2L':'this browser';try{localStorage.setItem('cm3400_risklog',b);}catch(e){}
-  const m=document.getElementById('savedmsg');m.textContent='✓ saved to '+how;setTimeout(()=>m.textContent='',3500);}
+  const m=document.getElementById('savedmsg');m.textContent='✓ saved to '+how;m.className='saved';clearTimeout(_bkT);_bkT=setTimeout(backupNote,3500);}
+// ---- backup reminder: work lives in this one browser, so say when it is not in a backup file yet ----
+let _bkT=0;
+function workPrint(){const t=JSON.stringify([curEnt(),state.p6||{}]);let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h+':'+t.length;}
+function hasWork(){const E=curEnt(),p=state.p6||{};return Object.keys(E).some(r=>Object.keys(E[r]||{}).length)||Object.keys(p).some(k=>String(p[k]||'').trim());}
+function bkAll(){try{return JSON.parse(localStorage.getItem('cm3400_lastbk')||'{}')||{};}catch(e){return {};}}
+function markBackup(){const k=slotKeyOf(state.grp,state.tm);if(!k)return;const a=bkAll();a[k]={d:new Date().toISOString(),h:workPrint()};try{localStorage.setItem('cm3400_lastbk',JSON.stringify(a));}catch(e){}backupNote();}
+function backupNote(){const m=document.getElementById('savedmsg');if(!m)return;const k=slotKeyOf(state.grp,state.tm);
+  if(!k||!state.entered||!hasWork()){m.textContent='';m.className='saved';return;}
+  const b=bkAll()[k],day=b?new Date(b.d).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'',ok=!!b&&b.h===workPrint();
+  m.className='saved bknote'+(ok?' bkok':'');
+  m.textContent=!b?'⚠ No backup file yet — press ⬇ Backup and keep it':ok?'Backup file is up to date ('+day+')':'⚠ New work since your last backup ('+day+')';}
 // ---- live Google mirror (instructor recovery net, his 2026-06-10 ask) — fire-and-forget, never blocks a student ----
 const SYNC_URL='https://script.google.com/macros/s/AKfycbyA9ik1oKKKJeqrmSgIaNDT_OF3tbaz7_tUCgduLeaezxo6pH6Wjk57Pf7ZHaqnkS5i/exec';   // LIVE — Google Drive recovery mirror (his account)
 let _syncT=0,_syncPend=false;
@@ -715,7 +728,7 @@ function fb(field,val,sc,tier,row){
 
 function partUnlocked(n){return n===1||!!(state.submitted&&state.submitted[n-1]);}
 function renderRail(){document.getElementById('rail').innerHTML=STAGES.map(s=>{const u=partUnlocked(s.n),cur=(state.part||1)===s.n;
-  return `<span class="stg ${cur?'on':''} ${u?'unlocked':''}" ${u?`onclick="setPart(${s.n})"`:''} title="${u?'Open Part '+s.n:'Unlocks when you submit Part '+(s.n-1)}"><b>PART ${s.n}</b> ${s.l} · ${u?s.m:'🔒 '+s.m}</span>`;}).join('');
+  return `<span class="stg ${cur?'on':''} ${u?'unlocked':''}" ${u?`onclick="setPart(${s.n})"`:''} title="${u?'Open Part '+s.n:'Unlocks when you finish Part '+(s.n-1)}"><b>PART ${s.n}</b> ${s.l} · ${u?s.m:'🔒 '+s.m}</span>`;}).join('');
   const chg=document.getElementById('chgid');if(chg)chg.style.display=(state.part||1)===1?'':'none';}   // switching slots is a Part-1 affair — once work carries into Parts 2+, the identity stays put
 function setPart(n){if(!partUnlocked(n))return;stopRowAudio();stopPageGuide();if(typeof stopMoveAudio==='function')stopMoveAudio();state.part=n;state.analyzed=false;persist();renderRail();selectSlot();refreshFinishLabel();refreshPageBar();window.scrollTo(0,0);}
 function refreshFinishLabel(){const f=document.getElementById('finish');if(f)f.innerHTML='✓ Finish Part '+(state.part||1);var pb=document.getElementById('p6pdfbtn');if(pb)pb.style.display=((state.part||1)===6?'':'none');}
@@ -906,7 +919,7 @@ function renderNarrate(){
        return '<div class="p6move" style="border:1px solid #E4DECF;border-radius:9px;margin:8px 0;overflow:hidden;background:#fff">'+
          '<div class="p6movehd'+(open?' p6open':'')+'" id="p6hd-'+m.k+'" data-k="'+m.k+'" onclick="p6moveToggle(this.dataset.k)" style="display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;user-select:none">'+
            '<button class="vbtn" data-k="'+m.k+'" onclick="playMoveGuide(this.dataset.k,event)" title="Tap to hear how to write this move — in the instructor’s voice"><span class="vico">▶</span><span class="veq"><i></i><i></i><i></i><i></i></span><span class="vlbl">guide</span><span class="vprog"><b></b></span></button>'+
-           '<span id="p6car-'+m.k+'" style="color:#B9831D;font-size:12px;width:12px;flex:none">'+(open?'▾':'▸')+'</span>'+
+           '<button type="button" class="p6car" id="p6car-'+m.k+'" aria-label="Open or close: '+esc(m.title)+'" aria-expanded="'+(open?'true':'false')+'" style="color:#8A6114;font-size:12px;flex:none">'+(open?'▾':'▸')+'</button>'+
            '<span style="font-size:14px;font-weight:800;color:#13243B">'+m.title+'</span>'+
            '<span style="font-weight:700;color:#B9831D;font-size:12px;white-space:nowrap">· Criterion '+m.c+' · '+m.pts+' pts</span>'+
            '<span id="p6hb-'+m.k+'" style="margin-left:auto;flex:none;font-size:11.5px;font-weight:700;color:'+(ok?'#2E7D4F':'#8a93a0')+'">'+(ok?'✓ ':'')+n+' words</span>'+
@@ -920,7 +933,7 @@ function renderNarrate(){
          ((typeof P6_EXCAP!=='undefined'&&P6_EXCAP[m.k])?('<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;color:#1f5a44;font-size:12.5px">▸ See a worked example — Capstone (CM 4900 · a different project you pick), and how it scores</summary>'+
            '<div style="font-size:12.5px;color:#3a4250;line-height:1.55;border-radius:7px;padding:10px 12px;margin-top:5px;white-space:pre-wrap;background:#EEF5F0;border:1px solid #cfe3db">'+esc(P6_EXCAP[m.k])+'</div>'+
            '<div style="font-size:12px;color:#5b4a1c;line-height:1.5;background:#FBF2DF;border:1px solid #ecd9a8;border-radius:7px;padding:9px 12px;margin-top:6px">'+P6_EXCAPSCORE[m.k]+'</div></details>'):'')+
-           '<textarea id="p6-'+m.k+'" rows="7" style="width:100%;font:inherit;line-height:1.5;border:1.5px solid #E4DECF;border-radius:8px;padding:9px 11px;margin-top:4px" oninput="p6set(\''+m.k+'\',this.value);p6meter(\''+m.k+'\')" onchange="persist()">'+esc(v)+'</textarea>'+
+           '<textarea id="p6-'+m.k+'" aria-label="'+esc(m.title)+'" rows="7" style="width:100%;font:inherit;line-height:1.5;border:1.5px solid #E4DECF;border-radius:8px;padding:9px 11px;margin-top:4px" oninput="p6set(\''+m.k+'\',this.value);p6meter(\''+m.k+'\')" onchange="persist()">'+esc(v)+'</textarea>'+
            '<div id="p6c-'+m.k+'" style="text-align:right;font-size:11.5px;font-weight:700;color:'+(ok?'#2E7D4F':'#5B6675')+'">'+(ok?'✓ ':'')+n+' words · aim for ~'+P6_TARGET+' (about half a page)</div>'+
          '</div>'+
        '</div>';}).join('')+
@@ -953,7 +966,7 @@ function renderNarrate(){
 var p6openMove='feat';
 function p6moveToggle(k){var was=p6openMove;p6openMove=(was===k)?null:k;
   P6_MOVES.forEach(function(m){var b=document.getElementById('p6body-'+m.k),c=document.getElementById('p6car-'+m.k),o=(p6openMove===m.k);
-    if(b)b.style.display=o?'block':'none';if(c)c.textContent=o?'▾':'▸';var h=document.getElementById('p6hd-'+m.k);if(h)h.classList.toggle('p6open',o);});
+    if(b)b.style.display=o?'block':'none';if(c){c.textContent=o?'▾':'▸';c.setAttribute('aria-expanded',o?'true':'false');}var h=document.getElementById('p6hd-'+m.k);if(h)h.classList.toggle('p6open',o);});
   if(typeof stopMoveAudio==='function'&&p6openMove!==was)stopMoveAudio();
   var hd=p6openMove?document.getElementById('p6hd-'+p6openMove):null;if(hd)hd.scrollIntoView({block:'nearest',behavior:'smooth'});}
 function p6meter(k){var m=P6_MOVES.find(function(x){return x.k===k;});if(!m)return;var n=p6wc((p6o()[k]||'')),ok=n>=P6_MIN;
@@ -1061,7 +1074,7 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 const OWNOPT='__own__';   // the "✍ Write my own…" escape — the word banks are starting points, not cages (his 2026-06-10 list, item 5)
 const OWNFIELDS={cause:1,event:1,consequence:1};   // subjective fields only; Category/Owner/Trigger stay bank-only (fixed taxonomies)
 function ownOptTag(){return `<option value="${OWNOPT}" class="ownopt">✍ Write my own…</option>`;}
-function sel(field,bank,val){return `<select class="${val?'set':'empty'}" data-f="${field}" title="${esc(DATA.help&&DATA.help[field]||'')}"><option value="" selected>${val?'':'— choose —'}</option>`+
+function sel(field,bank,val){return `<select class="${val?'set':'empty'}" data-f="${field}" title="${esc(DATA.help&&DATA.help[field]||'')}"><option value="" selected>${val?'Change…':'— choose —'}</option>`+
    DATA.banks[bank].map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')+(OWNFIELDS[field]?ownOptTag():'')+`</select>`;}
 function askOwn(title,hint,cur,cb){const ov=document.getElementById('ownov');if(!ov)return;
   document.getElementById('ownttl').textContent=title;document.getElementById('ownhint').textContent=hint;
@@ -1104,7 +1117,7 @@ function renderRows(){
     const fd=s.parentNode.querySelector('.full');if(fd)fd.textContent=val;
     const E=curEnt();E[rid]=E[rid]||{};E[rid][f]=val;
     s.classList.remove('empty');s.classList.add('set');
-    s.options[0].textContent='';                   // dropdown reads blank once a value is chosen
+    s.options[0].textContent='Change…';            // once a value is chosen the face reads "Change…" (the answer prints below)
     s.selectedIndex=0;                             // snap back; the value now lives in the cell text + state
     pushUndo(prev);
     updateProg();if(state.analyzed)refreshAnalysis();persist();}));
@@ -1132,7 +1145,7 @@ function ensureSeed(rid){const E=curEnt();E[rid]=E[rid]||{};const e=E[rid];if(e.
   e._s2=true;}
 function seedAll(){if((state.part||1)!==2||!state.tm)return;const rids=DATA.tmRows[state.tm.replace('TM','')];let ch=false;
   rids.forEach(rid=>{if(!(curEnt()[rid]||{})._s2){ensureSeed(rid);ch=true;}});if(ch)persist();}
-function sel2(rid,kind,i,bank,val){return `<select class="${val?'set':'empty'}" data-rid="${rid}" data-kind="${kind}" data-i="${i}"><option value="" selected>${val?'':'— choose —'}</option>`+DATA.banks[bank].map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')+ownOptTag()+`</select>`;}
+function sel2(rid,kind,i,bank,val){return `<select class="${val?'set':'empty'}" data-rid="${rid}" data-kind="${kind}" data-i="${i}"><option value="" selected>${val?'Change…':'— choose —'}</option>`+DATA.banks[bank].map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')+ownOptTag()+`</select>`;}
 let p2open={};let p2flag={};   // ncell-id -> sev, so flags survive a re-render (parity with Part 1's persistent cell highlight)
 function netSummary(rid){const e=curEnt()[rid]||{};const c=(e.pc||[]).filter(x=>x&&x.trim()),f=(e.pe||[]).filter(x=>x&&x.trim());
   if(!c.length&&!f.length)return '<span class="netempty">empty — open to build</span>';
@@ -1477,7 +1490,7 @@ function renderCompound(){
     const rid=s.dataset.rid,kind=s.dataset.kind,i=+s.dataset.i;
     const vc=document.getElementById('v2-'+rid+'-'+kind+'-'+i);if(vc)vc.textContent=val;   // selected value pops up in its own column
     const E=curEnt();E[rid]=E[rid]||{};E[rid][kind]=(E[rid][kind]||['','','']).slice();E[rid][kind][i]=val;
-    s.classList.remove('empty');s.classList.add('set');s.options[0].textContent='';s.selectedIndex=0;
+    s.classList.remove('empty');s.classList.add('set');s.options[0].textContent='Change…';s.selectedIndex=0;
     refreshWarns(rid);                                 // live redundancy check (e.g. cause 3 = cause 2)
     pushUndo(prev);updateProg();if(state.analyzed)refreshAnalysis();persist();}));
   document.querySelectorAll('#tbody select[data-rt]').forEach(s=>s.addEventListener('change',()=>{   // Part 3 rating cells
@@ -1889,7 +1902,7 @@ function updatePinRow(){const row=document.getElementById('pinrow'),lab=document
   if(!k){row.style.display='none';return;}
   const s=(state.slots||{})[k];row.style.display='';
   if(s&&s.pin){lab.textContent='🔒 This ID already has saved work — enter its PIN';
-    hint.textContent='Forgot it? Restore your own backup file (↑ Restore .json, bottom of the workspace) to reclaim this ID, or ask your instructor.';}
+    hint.textContent='Forgot it? Restore your own backup file (the link below) to reclaim this ID, or ask your instructor.';}
   else if(s){lab.textContent='Add a PIN to protect this ID (optional)';
     hint.textContent='This ID has saved work but no PIN yet — set one now so nobody on a shared computer can open it as you.';}
   else{lab.textContent='Create a PIN for this ID (recommended)';
@@ -1960,19 +1973,19 @@ document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||/^(input|tex
 document.getElementById('runbtn').onclick=()=>{if(!state.tm)return;state.analyzed=true;refreshAnalysis();persist();};
 document.getElementById('finish').onclick=()=>{if(document.getElementById('finish').disabled)return;if((state.part||1)===6)return;
   const F=analyze();const _p=state.part||1,P='Part '+_p,UNIT=_p===2?'networks':_p===3?'risk assessments':_p===4?'risk responses':_p===5?'control plans':'rows';let msg;
-  if(!F.length){msg='Your five '+UNIT+' look complete. Ready to submit <b>'+P+'</b>?';}
+  if(!F.length){msg='Your five '+UNIT+' look complete. Ready to finish <b>'+P+'</b>?';}
   else{const todo=F.filter(x=>x.sev==='todo').length,tip=F.filter(x=>x.sev==='tip').length,parts=[];
     if(todo)parts.push(todo+' item'+(todo>1?'s':'')+' still missing');
     if(tip)parts.push(tip+' pick'+(tip>1?'s':'')+' the analysis questioned');
-    msg='You still have <b>'+F.length+' flagged item'+(F.length>1?'s':'')+'</b> ('+parts.join(' · ')+').<br><br>You can go back and improve them — or, if you stand by your answers, submit as-is. Submit <b>'+P+'</b>?';}
+    msg='You still have <b>'+F.length+' flagged item'+(F.length>1?'s':'')+'</b> ('+parts.join(' · ')+').<br><br>You can go back and improve them — or, if you stand by your answers, finish as-is. Finish <b>'+P+'</b>?';}
   const hdr=document.getElementById('confirmhdr');if(hdr)hdr.textContent='Finish '+P+'?';
-  const sb=document.getElementById('confirmSubmit');if(sb)sb.textContent='Submit '+P;   // button matches the part being submitted
+  const sb=document.getElementById('confirmSubmit');if(sb)sb.textContent='Finish '+P;   // button matches the part being submitted
   document.getElementById('confirmmsg').innerHTML=msg;document.getElementById('confirmov').style.display='flex';};
 document.getElementById('confirmCancel').onclick=()=>{document.getElementById('confirmov').style.display='none';};
 document.getElementById('gonext').onclick=()=>{const nn=document.getElementById('nextnote');nn.style.display='block';
   nn.innerHTML='<b>Part 2 · COMPOUND</b> opens in <b>Module 3</b>. Open that module in D2L when you’re ready — your Part 1 work is saved and carries forward, so you’ll continue right where you left off.';};
 document.getElementById('goclose').onclick=()=>{try{window.close();}catch(e){}
-  setTimeout(()=>{const nn=document.getElementById('nextnote');nn.style.display='block';nn.innerHTML='You can safely close this tab now — your work is submitted and saved.';},300);};
+  setTimeout(()=>{const nn=document.getElementById('nextnote');nn.style.display='block';nn.innerHTML='You can close this tab now. Your work is saved in this browser. Before you go, make sure your files are uploaded to D2L.';},300);};
 document.getElementById('goback').onclick=(e)=>{e.preventDefault();document.getElementById('doneov').style.display='none';};
 function isoNow(){try{return new Date().toISOString().replace(/\.\d+Z$/,'Z');}catch(e){return '';}}
 // ACTION REPORT — for every required cell: what the student answered + what the analysis said.
@@ -2056,7 +2069,7 @@ const PART_LABELS={1:'Part 1 · IDENTIFY',2:'Part 2 · COMPOUND',3:'Part 3 · AS
 const BUILT_PARTS={1:true,2:true,3:true,4:true,5:true,6:true};   // Part 6 (Narrate) lives in-app too
 document.getElementById('confirmSubmit').onclick=()=>{document.getElementById('confirmov').style.display='none';
   const pt=state.part||1;state.done=true;state.submitted=state.submitted||{};state.submitted[pt]=true;
-  persist();reportToLMS();cloudSync('submit');            // record completion + 1 point + feedback evidence to D2L (+ the Google mirror snapshot)
+  persist();const inD2L=reportToLMS();cloudSync('submit');            // record completion + 1 point + feedback evidence to D2L (+ the Google mirror snapshot)
   try{downloadJSON();}catch(e){}                          // auto-download backup (.json)
   setTimeout(()=>{try{downloadXLSX();}catch(e){}},600);   // + Excel (.xlsx, template layout), spaced so the 2nd isn't blocked
   renderRail();                                           // unlock the next part on the rail
@@ -2066,8 +2079,12 @@ document.getElementById('confirmSubmit').onclick=()=>{document.getElementById('c
     :(pt===4)?('You completed responses for <b>'+rep.score.correct+' of '+rep.score.required+'</b> risks')
     :(pt===5)?('Control plans are complete for <b>'+rep.score.correct+' of '+rep.score.required+'</b> risks')
     :('The analysis logged <b>'+rep.score.correct+' of '+rep.score.required+'</b> classifications on-scene');
-  {const _dh=document.getElementById('donehdr');if(_dh)_dh.textContent=(PART_LABELS[pt]||('Part '+pt))+' submitted';}
-  document.getElementById('donemsg').innerHTML='<b>'+PART_LABELS[pt]+' submitted — recorded in D2L.</b><br>'+scoreLine+(rep.flaggedAtSubmit?' ('+rep.flaggedAtSubmit+' still flagged)':'')+'. A <b>Backup (.json)</b> + <b>Excel (.xlsx)</b> copy downloaded to your computer.';
+  {const _dh=document.getElementById('donehdr');if(_dh)_dh.textContent=(PART_LABELS[pt]||('Part '+pt))+' finished';}
+  document.getElementById('donemsg').innerHTML='<b>One more step: upload your files to D2L.</b><br>'+(inD2L?'Your completion was recorded in D2L, but your files still need to be uploaded. ':'')+
+    'Two files just downloaded to your computer: your <b>Backup</b> (RiskLog_….json) and your <b>Excel</b> (RiskLog_….xlsx). Upload both to the project assignment in D2L.'+
+    (pt===1?'<span class="dm">Part 1 also needs your <b>ID card</b> (MyID_….txt). <a href="#" onclick="downloadIDCard();return false">Download it again</a></span>':'')+
+    '<span class="dm"><b>Keep the Backup file.</b> Your work opens only in this browser. The Backup brings it back if you lose it or change computers.</span>'+
+    '<span class="dm">'+scoreLine+(rep.flaggedAtSubmit?' ('+rep.flaggedAtSubmit+' still flagged)':'')+'.</span>';
   document.getElementById('nextnote').style.display='none';
   const nextN=pt+1,gn=document.getElementById('gonext'),cav=document.getElementById('gocaveat');
   if(nextN<=5){gn.style.display='';gn.textContent='Continue to Part '+nextN+' →';
@@ -2087,7 +2104,7 @@ function downloadJSON(){const k=slotKeyOf(state.grp,state.tm);
   const out=Object.assign({},state,{_actionReports:allActionReports(),
     _identity:{semester:state.sem,year:state.yr,classCode:state.cls,group:state.grp,teamMember:state.tm,
       pin:((state.slots||{})[k]||{}).pin||'(none set)'}});   // every selection + the PIN ride in the backup, so a student can recover ALL of it from the file
-  dl('RiskLog_'+(state.cls||'CM')+'_'+(state.sem||'')+(state.yr||'')+'_'+(slotLabel()||'backup')+'.json',JSON.stringify(out,null,1),'application/json');}
+  dl('RiskLog_'+(state.cls||'CM')+'_'+(state.sem||'')+(state.yr||'')+'_'+(slotLabel()||'backup')+'.json',JSON.stringify(out,null,1),'application/json');markBackup();}
 function buildCSVtext(){const rids=DATA.tmRows[(state.tm||'TM1').replace('TM','')];
   // export by DATA PRESENCE, never by the part currently on screen — the file always carries everything done so far
   const hasNet=rids.some(rid=>{const e=curEnt()[rid]||{};return (e.pc||[]).some(x=>x)||(e.pe||[]).some(x=>x);});
@@ -2247,7 +2264,7 @@ document.getElementById('fileimp').addEventListener('change',e=>{const f=e.targe
     if(k&&!state.slots[k]){state.slots[k]={};SLOTKEYS.forEach(key=>state.slots[k][key]=state[key]);}
     idSwitching=false;idCommitted=null;state.entered=true;if(k)loadSlot(k);
     ['grp','tm','sem','yr','cls'].forEach(id=>{document.getElementById(id).value=state[id]||'';});
-    updEnter();refreshScrx();renderRail();refreshFinishLabel();selectSlot();refreshPageBar();showScreen(null);}}catch(x){}};rd.readAsText(f);});
+    updEnter();refreshScrx();renderRail();refreshFinishLabel();selectSlot();refreshPageBar();showScreen(null);markBackup();}}catch(x){}};rd.readAsText(f);});
 
 // ---- boot ----
 initSCORM();loadState();renderRail();fillOpts();
@@ -2670,4 +2687,393 @@ function(t){var e=function(){return void 0===this.internal.vFS&&(this.internal.v
 function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,o,s,c,u=e,l=[[0,3,0,1,0,0,0],[0,3,0,1,2,2,0],[0,3,0,17,2,0,1],[0,3,5,5,4,1,0],[0,3,21,21,4,0,1],[0,3,5,5,4,2,0]],h=[[2,0,1,1,0,1,0],[2,0,1,1,0,2,0],[2,0,2,1,3,2,0],[2,0,2,33,3,1,1]],f={L:0,R:1,EN:2,AN:3,N:4,B:5,S:6},d={0:0,5:1,6:2,7:3,32:4,251:5,254:6,255:7},p=["(",")","(","<",">","<","[","]","[","{","}","{","«","»","«","‹","›","‹","⁅","⁆","⁅","⁽","⁾","⁽","₍","₎","₍","≤","≥","≤","〈","〉","〈","﹙","﹚","﹙","﹛","﹜","﹛","﹝","﹞","﹝","﹤","﹥","﹤"],g=new RegExp(/^([1-4|9]|1[0-9]|2[0-9]|3[0168]|4[04589]|5[012]|7[78]|159|16[0-9]|17[0-2]|21[569]|22[03489]|250)$/),m=!1,v=0;this.__bidiEngine__={};var b=function(t){var e=t.charCodeAt(),r=e>>8,n=d[r];return void 0!==n?u[256*n+(255&e)]:252===r||253===r?"AL":g.test(r)?"L":8===r?"R":"N"},y=function(t){for(var e,r=0;r<t.length;r++){if("L"===(e=b(t.charAt(r))))return!1;if("R"===e)return!0}return!1},w=function(t,e,o,s){var c,u,l,h,f=e[s];switch(f){case"L":case"R":m=!1;break;case"N":case"AN":break;case"EN":m&&(f="AN");break;case"AL":m=!0,f="R";break;case"WS":f="N";break;case"CS":s<1||s+1>=e.length||"EN"!==(c=o[s-1])&&"AN"!==c||"EN"!==(u=e[s+1])&&"AN"!==u?f="N":m&&(u="AN"),f=u===c?u:"N";break;case"ES":f="EN"===(c=s>0?o[s-1]:"B")&&s+1<e.length&&"EN"===e[s+1]?"EN":"N";break;case"ET":if(s>0&&"EN"===o[s-1]){f="EN";break}if(m){f="N";break}for(l=s+1,h=e.length;l<h&&"ET"===e[l];)l++;f=l<h&&"EN"===e[l]?"EN":"N";break;case"NSM":if(i&&!a){for(h=e.length,l=s+1;l<h&&"NSM"===e[l];)l++;if(l<h){var d=t[s],p=d>=1425&&d<=2303||64286===d;if(c=e[l],p&&("R"===c||"AL"===c)){f="R";break}}}f=s<1||"B"===(c=e[s-1])?"N":o[s-1];break;case"B":m=!1,r=!0,f=v;break;case"S":n=!0,f="N";break;case"LRE":case"RLE":case"LRO":case"RLO":case"PDF":m=!1;break;case"BN":f="N"}return f},N=function(t,e,r){var n=t.split("");return r&&L(n,r,{hiLevel:v}),n.reverse(),e&&e.reverse(),n.join("")},L=function(t,e,i){var a,o,s,c,u,d=-1,p=t.length,g=0,y=[],N=v?h:l,L=[];for(m=!1,r=!1,n=!1,o=0;o<p;o++)L[o]=b(t[o]);for(s=0;s<p;s++){if(u=g,y[s]=w(t,L,y,s),a=240&(g=N[u][f[y[s]]]),g&=15,e[s]=c=N[g][5],a>0)if(16===a){for(o=d;o<s;o++)e[o]=1;d=-1}else d=-1;if(N[g][6])-1===d&&(d=s);else if(d>-1){for(o=d;o<s;o++)e[o]=c;d=-1}"B"===L[s]&&(e[s]=0),i.hiLevel|=c}n&&function(t,e,r){for(var n=0;n<r;n++)if("S"===t[n]){e[n]=v;for(var i=n-1;i>=0&&"WS"===t[i];i--)e[i]=v}}(L,e,p)},A=function(t,e,n,i,a){if(!(a.hiLevel<t)){if(1===t&&1===v&&!r)return e.reverse(),void(n&&n.reverse());for(var o,s,c,u,l=e.length,h=0;h<l;){if(i[h]>=t){for(c=h+1;c<l&&i[c]>=t;)c++;for(u=h,s=c-1;u<s;u++,s--)o=e[u],e[u]=e[s],e[s]=o,n&&(o=n[u],n[u]=n[s],n[s]=o);h=c}h++}}},x=function(t,e,r){var n=t.split(""),i={hiLevel:v};return r||(r=[]),L(n,r,i),function(t,e,r){if(0!==r.hiLevel&&c)for(var n,i=0;i<t.length;i++)1===e[i]&&(n=p.indexOf(t[i]))>=0&&(t[i]=p[n+1])}(n,r,i),A(2,n,e,r,i),A(1,n,e,r,i),n.join("")};return this.__bidiEngine__.doBidiReorder=function(t,e,r){if(function(t,e){if(e)for(var r=0;r<t.length;r++)e[r]=r;void 0===a&&(a=y(t)),void 0===s&&(s=y(t))}(t,e),i||!o||s)if(i&&o&&a^s)v=a?1:0,t=N(t,e,r);else if(!i&&o&&s)v=a?1:0,t=x(t,e,r),t=N(t,e);else if(!i||a||o||s){if(i&&!o&&a^s)t=N(t,e),a?(v=0,t=x(t,e,r)):(v=1,t=x(t,e,r),t=N(t,e));else if(i&&a&&!o&&s)v=1,t=x(t,e,r),t=N(t,e);else if(!i&&!o&&a^s){var n=c;a?(v=1,t=x(t,e,r),v=0,c=!1,t=x(t,e,r),c=n):(v=0,t=x(t,e,r),t=N(t,e),v=1,c=!1,t=x(t,e,r),c=n,t=N(t,e))}}else v=0,t=x(t,e,r);else v=a?1:0,t=x(t,e,r);return t},this.__bidiEngine__.setOptions=function(t){t&&(i=t.isInputVisual,o=t.isOutputVisual,a=t.isInputRtl,s=t.isOutputRtl,c=t.isSymmetricSwapping)},this.__bidiEngine__.setOptions(t),this.__bidiEngine__};var e=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","B","B","B","S","WS","N","N","ET","ET","ET","N","N","N","N","N","ES","CS","ES","CS","CS","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","CS","N","N","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","N","N","BN","BN","BN","BN","BN","BN","B","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","BN","CS","N","ET","ET","ET","ET","N","N","N","N","L","N","N","BN","N","N","ET","ET","EN","EN","N","L","N","N","N","EN","L","N","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","L","L","L","L","L","L","L","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","L","N","N","N","N","N","ET","N","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","R","NSM","R","NSM","NSM","R","NSM","NSM","R","NSM","N","N","N","N","N","N","N","N","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","N","N","N","N","N","R","R","R","R","R","N","N","N","N","N","N","N","N","N","N","N","AN","AN","AN","AN","AN","AN","N","N","AL","ET","ET","AL","CS","AL","N","N","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","N","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AN","AN","AN","AN","AN","AN","AN","AN","AN","AN","ET","AN","AN","AL","AL","AL","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AN","N","NSM","NSM","NSM","NSM","NSM","NSM","AL","AL","NSM","NSM","N","NSM","NSM","NSM","NSM","AL","AL","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","N","AL","AL","NSM","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","N","N","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","AL","N","N","N","N","N","N","N","N","N","N","N","N","N","N","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","R","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","R","R","N","N","N","N","R","N","N","N","N","N","WS","WS","WS","WS","WS","WS","WS","WS","WS","WS","WS","BN","BN","BN","L","R","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","WS","B","LRE","RLE","PDF","LRO","RLO","CS","ET","ET","ET","ET","ET","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","CS","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","WS","BN","BN","BN","BN","BN","N","LRI","RLI","FSI","PDI","BN","BN","BN","BN","BN","BN","EN","L","N","N","EN","EN","EN","EN","EN","EN","ES","ES","N","N","N","L","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","ES","ES","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","N","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","ET","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","L","L","L","L","L","L","L","N","N","N","N","N","N","N","N","N","N","N","N","L","L","L","L","L","N","N","N","N","N","R","NSM","R","R","R","R","R","R","R","R","R","R","ES","R","R","R","R","R","R","R","R","R","R","R","R","R","N","R","R","R","R","R","N","R","N","R","R","N","R","R","N","R","R","R","R","R","R","R","R","R","R","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","NSM","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","CS","N","CS","N","N","CS","N","N","N","N","N","N","N","N","N","ET","N","N","ES","ES","N","N","N","N","N","ET","ET","N","N","N","N","N","AL","AL","AL","AL","AL","N","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","AL","N","N","BN","N","N","N","ET","ET","ET","N","N","N","N","N","ES","CS","ES","CS","CS","EN","EN","EN","EN","EN","EN","EN","EN","EN","EN","CS","N","N","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","N","N","N","N","N","N","N","N","N","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","L","N","N","N","L","L","L","L","L","L","N","N","L","L","L","L","L","L","N","N","L","L","L","L","L","L","N","N","L","L","L","N","N","N","ET","ET","N","N","N","ET","ET","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N","N"],r=new t.__bidiEngine__({isInputVisual:!0});t.API.events.push(["postProcessText",function(t){var e=t.text,n=(t.x,t.y,t.options||{}),i=(t.mutex,n.lang,[]);if(n.isInputVisual="boolean"!=typeof n.isInputVisual||n.isInputVisual,r.setOptions(n),"[object Array]"===Object.prototype.toString.call(e)){var a=0;for(i=[],a=0;a<e.length;a+=1)"[object Array]"===Object.prototype.toString.call(e[a])?i.push([r.doBidiReorder(e[a][0]),e[a][1],e[a][2]]):i.push([r.doBidiReorder(e[a])]);t.text=i}else t.text=r.doBidiReorder(e);r.setOptions({isInputVisual:!0})}])}(M),M.API.TTFFont=function(){function t(t){var e;if(this.rawData=t,e=this.contents=new Te(t),this.contents.pos=4,"ttcf"===e.readString(4))throw new Error("TTCF not supported.");e.pos=0,this.parse(),this.subset=new ar(this),this.registerTTF()}return t.open=function(e){return new t(e)},t.prototype.parse=function(){return this.directory=new Ue(this.contents),this.head=new We(this),this.name=new Ze(this),this.cmap=new Ge(this),this.toUnicode={},this.hhea=new Ye(this),this.maxp=new $e(this),this.hmtx=new Qe(this),this.post=new Xe(this),this.os2=new Je(this),this.loca=new ir(this),this.glyf=new er(this),this.ascender=this.os2.exists&&this.os2.ascender||this.hhea.ascender,this.decender=this.os2.exists&&this.os2.decender||this.hhea.decender,this.lineGap=this.os2.exists&&this.os2.lineGap||this.hhea.lineGap,this.bbox=[this.head.xMin,this.head.yMin,this.head.xMax,this.head.yMax]},t.prototype.registerTTF=function(){var t,e,r,n,i;if(this.scaleFactor=1e3/this.head.unitsPerEm,this.bbox=function(){var e,r,n,i;for(i=[],e=0,r=(n=this.bbox).length;e<r;e++)t=n[e],i.push(Math.round(t*this.scaleFactor));return i}.call(this),this.stemV=0,this.post.exists?(r=255&(n=this.post.italic_angle),0!=(32768&(e=n>>16))&&(e=-(1+(65535^e))),this.italicAngle=+(e+"."+r)):this.italicAngle=0,this.ascender=Math.round(this.ascender*this.scaleFactor),this.decender=Math.round(this.decender*this.scaleFactor),this.lineGap=Math.round(this.lineGap*this.scaleFactor),this.capHeight=this.os2.exists&&this.os2.capHeight||this.ascender,this.xHeight=this.os2.exists&&this.os2.xHeight||0,this.familyClass=(this.os2.exists&&this.os2.familyClass||0)>>8,this.isSerif=1===(i=this.familyClass)||2===i||3===i||4===i||5===i||7===i,this.isScript=10===this.familyClass,this.flags=0,this.post.isFixedPitch&&(this.flags|=1),this.isSerif&&(this.flags|=2),this.isScript&&(this.flags|=8),0!==this.italicAngle&&(this.flags|=64),this.flags|=32,!this.cmap.unicode)throw new Error("No unicode cmap for font")},t.prototype.characterToGlyph=function(t){var e;return(null!=(e=this.cmap.unicode)?e.codeMap[t]:void 0)||0},t.prototype.widthOfGlyph=function(t){var e;return e=1e3/this.head.unitsPerEm,this.hmtx.forGlyph(t).advance*e},t.prototype.widthOfString=function(t,e,r){var n,i,a,o;for(a=0,i=0,o=(t=""+t).length;0<=o?i<o:i>o;i=0<=o?++i:--i)n=t.charCodeAt(i),a+=this.widthOfGlyph(this.characterToGlyph(n))+r*(1e3/e)||0;return a*(e/1e3)},t.prototype.lineHeight=function(t,e){var r;return null==e&&(e=!1),r=e?this.lineGap:0,(this.ascender+r-this.decender)/1e3*t},t}();var Re,Te=function(){function t(t){this.data=null!=t?t:[],this.pos=0,this.length=this.data.length}return t.prototype.readByte=function(){return this.data[this.pos++]},t.prototype.writeByte=function(t){return this.data[this.pos++]=t},t.prototype.readUInt32=function(){return 16777216*this.readByte()+(this.readByte()<<16)+(this.readByte()<<8)+this.readByte()},t.prototype.writeUInt32=function(t){return this.writeByte(t>>>24&255),this.writeByte(t>>16&255),this.writeByte(t>>8&255),this.writeByte(255&t)},t.prototype.readInt32=function(){var t;return(t=this.readUInt32())>=2147483648?t-4294967296:t},t.prototype.writeInt32=function(t){return t<0&&(t+=4294967296),this.writeUInt32(t)},t.prototype.readUInt16=function(){return this.readByte()<<8|this.readByte()},t.prototype.writeUInt16=function(t){return this.writeByte(t>>8&255),this.writeByte(255&t)},t.prototype.readInt16=function(){var t;return(t=this.readUInt16())>=32768?t-65536:t},t.prototype.writeInt16=function(t){return t<0&&(t+=65536),this.writeUInt16(t)},t.prototype.readString=function(t){var e,r;for(r=[],e=0;0<=t?e<t:e>t;e=0<=t?++e:--e)r[e]=String.fromCharCode(this.readByte());return r.join("")},t.prototype.writeString=function(t){var e,r,n;for(n=[],e=0,r=t.length;0<=r?e<r:e>r;e=0<=r?++e:--e)n.push(this.writeByte(t.charCodeAt(e)));return n},t.prototype.readShort=function(){return this.readInt16()},t.prototype.writeShort=function(t){return this.writeInt16(t)},t.prototype.readLongLong=function(){var t,e,r,n,i,a,o,s;return t=this.readByte(),e=this.readByte(),r=this.readByte(),n=this.readByte(),i=this.readByte(),a=this.readByte(),o=this.readByte(),s=this.readByte(),128&t?-1*(72057594037927940*(255^t)+281474976710656*(255^e)+1099511627776*(255^r)+4294967296*(255^n)+16777216*(255^i)+65536*(255^a)+256*(255^o)+(255^s)+1):72057594037927940*t+281474976710656*e+1099511627776*r+4294967296*n+16777216*i+65536*a+256*o+s},t.prototype.writeLongLong=function(t){var e,r;return e=Math.floor(t/4294967296),r=4294967295&t,this.writeByte(e>>24&255),this.writeByte(e>>16&255),this.writeByte(e>>8&255),this.writeByte(255&e),this.writeByte(r>>24&255),this.writeByte(r>>16&255),this.writeByte(r>>8&255),this.writeByte(255&r)},t.prototype.readInt=function(){return this.readInt32()},t.prototype.writeInt=function(t){return this.writeInt32(t)},t.prototype.read=function(t){var e,r;for(e=[],r=0;0<=t?r<t:r>t;r=0<=t?++r:--r)e.push(this.readByte());return e},t.prototype.write=function(t){var e,r,n,i;for(i=[],r=0,n=t.length;r<n;r++)e=t[r],i.push(this.writeByte(e));return i},t}(),Ue=function(){var t;function e(t){var e,r,n;for(this.scalarType=t.readInt(),this.tableCount=t.readShort(),this.searchRange=t.readShort(),this.entrySelector=t.readShort(),this.rangeShift=t.readShort(),this.tables={},r=0,n=this.tableCount;0<=n?r<n:r>n;r=0<=n?++r:--r)e={tag:t.readString(4),checksum:t.readInt(),offset:t.readInt(),length:t.readInt()},this.tables[e.tag]=e}return e.prototype.encode=function(e){var r,n,i,a,o,s,c,u,l,h,f,d,p;for(p in f=Object.keys(e).length,s=Math.log(2),l=16*Math.floor(Math.log(f)/s),a=Math.floor(l/s),u=16*f-l,(n=new Te).writeInt(this.scalarType),n.writeShort(f),n.writeShort(l),n.writeShort(a),n.writeShort(u),i=16*f,c=n.pos+i,o=null,d=[],e)for(h=e[p],n.writeString(p),n.writeInt(t(h)),n.writeInt(c),n.writeInt(h.length),d=d.concat(h),"head"===p&&(o=c),c+=h.length;c%4;)d.push(0),c++;return n.write(d),r=2981146554-t(n.data),n.pos=o+8,n.writeUInt32(r),n.data},t=function(t){var e,r,n,i;for(t=tr.call(t);t.length%4;)t.push(0);for(n=new Te(t),r=0,e=0,i=t.length;e<i;e=e+=4)r+=n.readUInt32();return 4294967295&r},e}(),ze={}.hasOwnProperty,He=function(t,e){for(var r in e)ze.call(e,r)&&(t[r]=e[r]);function n(){this.constructor=t}return n.prototype=e.prototype,t.prototype=new n,t.__super__=e.prototype,t},We=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="head",e.prototype.parse=function(t){return t.pos=this.offset,this.version=t.readInt(),this.revision=t.readInt(),this.checkSumAdjustment=t.readInt(),this.magicNumber=t.readInt(),this.flags=t.readShort(),this.unitsPerEm=t.readShort(),this.created=t.readLongLong(),this.modified=t.readLongLong(),this.xMin=t.readShort(),this.yMin=t.readShort(),this.xMax=t.readShort(),this.yMax=t.readShort(),this.macStyle=t.readShort(),this.lowestRecPPEM=t.readShort(),this.fontDirectionHint=t.readShort(),this.indexToLocFormat=t.readShort(),this.glyphDataFormat=t.readShort()},e.prototype.encode=function(t){var e;return(e=new Te).writeInt(this.version),e.writeInt(this.revision),e.writeInt(this.checkSumAdjustment),e.writeInt(this.magicNumber),e.writeShort(this.flags),e.writeShort(this.unitsPerEm),e.writeLongLong(this.created),e.writeLongLong(this.modified),e.writeShort(this.xMin),e.writeShort(this.yMin),e.writeShort(this.xMax),e.writeShort(this.yMax),e.writeShort(this.macStyle),e.writeShort(this.lowestRecPPEM),e.writeShort(this.fontDirectionHint),e.writeShort(t),e.writeShort(this.glyphDataFormat),e.data},e}(Re=function(){function t(t){var e;this.file=t,e=this.file.directory.tables[this.tag],this.exists=!!e,e&&(this.offset=e.offset,this.length=e.length,this.parse(this.file.contents))}return t.prototype.parse=function(){},t.prototype.encode=function(){},t.prototype.raw=function(){return this.exists?(this.file.contents.pos=this.offset,this.file.contents.read(this.length)):null},t}()),Ve=function(){function t(t,e){var r,n,i,a,o,s,c,u,l,h,f,d,p,g,m,v,b;switch(this.platformID=t.readUInt16(),this.encodingID=t.readShort(),this.offset=e+t.readInt(),l=t.pos,t.pos=this.offset,this.format=t.readUInt16(),this.length=t.readUInt16(),this.language=t.readUInt16(),this.isUnicode=3===this.platformID&&1===this.encodingID&&4===this.format||0===this.platformID&&4===this.format,this.codeMap={},this.format){case 0:for(s=0;s<256;++s)this.codeMap[s]=t.readByte();break;case 4:for(f=t.readUInt16(),h=f/2,t.pos+=6,i=function(){var e,r;for(r=[],s=e=0;0<=h?e<h:e>h;s=0<=h?++e:--e)r.push(t.readUInt16());return r}(),t.pos+=2,p=function(){var e,r;for(r=[],s=e=0;0<=h?e<h:e>h;s=0<=h?++e:--e)r.push(t.readUInt16());return r}(),c=function(){var e,r;for(r=[],s=e=0;0<=h?e<h:e>h;s=0<=h?++e:--e)r.push(t.readUInt16());return r}(),u=function(){var e,r;for(r=[],s=e=0;0<=h?e<h:e>h;s=0<=h?++e:--e)r.push(t.readUInt16());return r}(),n=(this.length-t.pos+this.offset)/2,o=function(){var e,r;for(r=[],s=e=0;0<=n?e<n:e>n;s=0<=n?++e:--e)r.push(t.readUInt16());return r}(),s=m=0,b=i.length;m<b;s=++m)for(g=i[s],r=v=d=p[s];d<=g?v<=g:v>=g;r=d<=g?++v:--v)0===u[s]?a=r+c[s]:0!==(a=o[u[s]/2+(r-d)-(h-s)]||0)&&(a+=c[s]),this.codeMap[r]=65535&a}t.pos=l}return t.encode=function(t,e){var r,n,i,a,o,s,c,u,l,h,f,d,p,g,m,v,b,y,w,N,L,A,x,S,_,P,k,F,I,C,j,O,B,M,E,q,D,R,T,U,z,H,W,V,G,Y;switch(F=new Te,a=Object.keys(t).sort((function(t,e){return t-e})),e){case"macroman":for(p=0,g=function(){var t=[];for(d=0;d<256;++d)t.push(0);return t}(),v={0:0},i={},I=0,B=a.length;I<B;I++)null==v[W=t[n=a[I]]]&&(v[W]=++p),i[n]={old:t[n],new:v[t[n]]},g[n]=v[t[n]];return F.writeUInt16(1),F.writeUInt16(0),F.writeUInt32(12),F.writeUInt16(0),F.writeUInt16(262),F.writeUInt16(0),F.write(g),{charMap:i,subtable:F.data,maxGlyphID:p+1};case"unicode":for(P=[],l=[],b=0,v={},r={},m=c=null,C=0,M=a.length;C<M;C++)null==v[w=t[n=a[C]]]&&(v[w]=++b),r[n]={old:w,new:v[w]},o=v[w]-n,null!=m&&o===c||(m&&l.push(m),P.push(n),c=o),m=n;for(m&&l.push(m),l.push(65535),P.push(65535),S=2*(x=P.length),A=2*Math.pow(Math.log(x)/Math.LN2,2),h=Math.log(A/2)/Math.LN2,L=2*x-A,s=[],N=[],f=[],d=j=0,E=P.length;j<E;d=++j){if(_=P[d],u=l[d],65535===_){s.push(0),N.push(0);break}if(_-(k=r[_].new)>=32768)for(s.push(0),N.push(2*(f.length+x-d)),n=O=_;_<=u?O<=u:O>=u;n=_<=u?++O:--O)f.push(r[n].new);else s.push(k-_),N.push(0)}for(F.writeUInt16(3),F.writeUInt16(1),F.writeUInt32(12),F.writeUInt16(4),F.writeUInt16(16+8*x+2*f.length),F.writeUInt16(0),F.writeUInt16(S),F.writeUInt16(A),F.writeUInt16(h),F.writeUInt16(L),z=0,q=l.length;z<q;z++)n=l[z],F.writeUInt16(n);for(F.writeUInt16(0),H=0,D=P.length;H<D;H++)n=P[H],F.writeUInt16(n);for(V=0,R=s.length;V<R;V++)o=s[V],F.writeUInt16(o);for(G=0,T=N.length;G<T;G++)y=N[G],F.writeUInt16(y);for(Y=0,U=f.length;Y<U;Y++)p=f[Y],F.writeUInt16(p);return{charMap:r,subtable:F.data,maxGlyphID:b+1}}},t}(),Ge=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="cmap",e.prototype.parse=function(t){var e,r,n;for(t.pos=this.offset,this.version=t.readUInt16(),n=t.readUInt16(),this.tables=[],this.unicode=null,r=0;0<=n?r<n:r>n;r=0<=n?++r:--r)e=new Ve(t,this.offset),this.tables.push(e),e.isUnicode&&null==this.unicode&&(this.unicode=e);return!0},e.encode=function(t,e){var r,n;return null==e&&(e="macroman"),r=Ve.encode(t,e),(n=new Te).writeUInt16(0),n.writeUInt16(1),r.table=n.data.concat(r.subtable),r},e}(Re),Ye=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="hhea",e.prototype.parse=function(t){return t.pos=this.offset,this.version=t.readInt(),this.ascender=t.readShort(),this.decender=t.readShort(),this.lineGap=t.readShort(),this.advanceWidthMax=t.readShort(),this.minLeftSideBearing=t.readShort(),this.minRightSideBearing=t.readShort(),this.xMaxExtent=t.readShort(),this.caretSlopeRise=t.readShort(),this.caretSlopeRun=t.readShort(),this.caretOffset=t.readShort(),t.pos+=8,this.metricDataFormat=t.readShort(),this.numberOfMetrics=t.readUInt16()},e}(Re),Je=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="OS/2",e.prototype.parse=function(t){if(t.pos=this.offset,this.version=t.readUInt16(),this.averageCharWidth=t.readShort(),this.weightClass=t.readUInt16(),this.widthClass=t.readUInt16(),this.type=t.readShort(),this.ySubscriptXSize=t.readShort(),this.ySubscriptYSize=t.readShort(),this.ySubscriptXOffset=t.readShort(),this.ySubscriptYOffset=t.readShort(),this.ySuperscriptXSize=t.readShort(),this.ySuperscriptYSize=t.readShort(),this.ySuperscriptXOffset=t.readShort(),this.ySuperscriptYOffset=t.readShort(),this.yStrikeoutSize=t.readShort(),this.yStrikeoutPosition=t.readShort(),this.familyClass=t.readShort(),this.panose=function(){var e,r;for(r=[],e=0;e<10;++e)r.push(t.readByte());return r}(),this.charRange=function(){var e,r;for(r=[],e=0;e<4;++e)r.push(t.readInt());return r}(),this.vendorID=t.readString(4),this.selection=t.readShort(),this.firstCharIndex=t.readShort(),this.lastCharIndex=t.readShort(),this.version>0&&(this.ascent=t.readShort(),this.descent=t.readShort(),this.lineGap=t.readShort(),this.winAscent=t.readShort(),this.winDescent=t.readShort(),this.codePageRange=function(){var e,r;for(r=[],e=0;e<2;e=++e)r.push(t.readInt());return r}(),this.version>1))return this.xHeight=t.readShort(),this.capHeight=t.readShort(),this.defaultChar=t.readShort(),this.breakChar=t.readShort(),this.maxContext=t.readShort()},e}(Re),Xe=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="post",e.prototype.parse=function(t){var e,r,n;switch(t.pos=this.offset,this.format=t.readInt(),this.italicAngle=t.readInt(),this.underlinePosition=t.readShort(),this.underlineThickness=t.readShort(),this.isFixedPitch=t.readInt(),this.minMemType42=t.readInt(),this.maxMemType42=t.readInt(),this.minMemType1=t.readInt(),this.maxMemType1=t.readInt(),this.format){case 65536:break;case 131072:var i;for(r=t.readUInt16(),this.glyphNameIndex=[],i=0;0<=r?i<r:i>r;i=0<=r?++i:--i)this.glyphNameIndex.push(t.readUInt16());for(this.names=[],n=[];t.pos<this.offset+this.length;)e=t.readByte(),n.push(this.names.push(t.readString(e)));return n;case 151552:return r=t.readUInt16(),this.offsets=t.read(r);case 196608:break;case 262144:return this.map=function(){var e,r,n;for(n=[],i=e=0,r=this.file.maxp.numGlyphs;0<=r?e<r:e>r;i=0<=r?++e:--e)n.push(t.readUInt32());return n}.call(this)}},e}(Re),Ke=function(t,e){this.raw=t,this.length=t.length,this.platformID=e.platformID,this.encodingID=e.encodingID,this.languageID=e.languageID},Ze=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="name",e.prototype.parse=function(t){var e,r,n,i,a,o,s,c,u,l,h;for(t.pos=this.offset,t.readShort(),e=t.readShort(),o=t.readShort(),r=[],i=0;0<=e?i<e:i>e;i=0<=e?++i:--i)r.push({platformID:t.readShort(),encodingID:t.readShort(),languageID:t.readShort(),nameID:t.readShort(),length:t.readShort(),offset:this.offset+o+t.readShort()});for(s={},i=u=0,l=r.length;u<l;i=++u)n=r[i],t.pos=n.offset,c=t.readString(n.length),a=new Ke(c,n),null==s[h=n.nameID]&&(s[h]=[]),s[n.nameID].push(a);this.strings=s,this.copyright=s[0],this.fontFamily=s[1],this.fontSubfamily=s[2],this.uniqueSubfamily=s[3],this.fontName=s[4],this.version=s[5];try{this.postscriptName=s[6][0].raw.replace(/[\x00-\x19\x80-\xff]/g,"")}catch(t){this.postscriptName=s[4][0].raw.replace(/[\x00-\x19\x80-\xff]/g,"")}return this.trademark=s[7],this.manufacturer=s[8],this.designer=s[9],this.description=s[10],this.vendorUrl=s[11],this.designerUrl=s[12],this.license=s[13],this.licenseUrl=s[14],this.preferredFamily=s[15],this.preferredSubfamily=s[17],this.compatibleFull=s[18],this.sampleText=s[19]},e}(Re),$e=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="maxp",e.prototype.parse=function(t){return t.pos=this.offset,this.version=t.readInt(),this.numGlyphs=t.readUInt16(),this.maxPoints=t.readUInt16(),this.maxContours=t.readUInt16(),this.maxCompositePoints=t.readUInt16(),this.maxComponentContours=t.readUInt16(),this.maxZones=t.readUInt16(),this.maxTwilightPoints=t.readUInt16(),this.maxStorage=t.readUInt16(),this.maxFunctionDefs=t.readUInt16(),this.maxInstructionDefs=t.readUInt16(),this.maxStackElements=t.readUInt16(),this.maxSizeOfInstructions=t.readUInt16(),this.maxComponentElements=t.readUInt16(),this.maxComponentDepth=t.readUInt16()},e}(Re),Qe=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="hmtx",e.prototype.parse=function(t){var e,r,n,i,a,o,s;for(t.pos=this.offset,this.metrics=[],e=0,o=this.file.hhea.numberOfMetrics;0<=o?e<o:e>o;e=0<=o?++e:--e)this.metrics.push({advance:t.readUInt16(),lsb:t.readInt16()});for(n=this.file.maxp.numGlyphs-this.file.hhea.numberOfMetrics,this.leftSideBearings=function(){var r,i;for(i=[],e=r=0;0<=n?r<n:r>n;e=0<=n?++r:--r)i.push(t.readInt16());return i}(),this.widths=function(){var t,e,r,n;for(n=[],t=0,e=(r=this.metrics).length;t<e;t++)i=r[t],n.push(i.advance);return n}.call(this),r=this.widths[this.widths.length-1],s=[],e=a=0;0<=n?a<n:a>n;e=0<=n?++a:--a)s.push(this.widths.push(r));return s},e.prototype.forGlyph=function(t){return t in this.metrics?this.metrics[t]:{advance:this.metrics[this.metrics.length-1].advance,lsb:this.leftSideBearings[t-this.metrics.length]}},e}(Re),tr=[].slice,er=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="glyf",e.prototype.parse=function(){return this.cache={}},e.prototype.glyphFor=function(t){var e,r,n,i,a,o,s,c,u,l;return t in this.cache?this.cache[t]:(i=this.file.loca,e=this.file.contents,r=i.indexOf(t),0===(n=i.lengthOf(t))?this.cache[t]=null:(e.pos=this.offset+r,a=(o=new Te(e.read(n))).readShort(),c=o.readShort(),l=o.readShort(),s=o.readShort(),u=o.readShort(),this.cache[t]=-1===a?new nr(o,c,l,s,u):new rr(o,a,c,l,s,u),this.cache[t]))},e.prototype.encode=function(t,e,r){var n,i,a,o,s;for(a=[],i=[],o=0,s=e.length;o<s;o++)n=t[e[o]],i.push(a.length),n&&(a=a.concat(n.encode(r)));return i.push(a.length),{table:a,offsets:i}},e}(Re),rr=function(){function t(t,e,r,n,i,a){this.raw=t,this.numberOfContours=e,this.xMin=r,this.yMin=n,this.xMax=i,this.yMax=a,this.compound=!1}return t.prototype.encode=function(){return this.raw.data},t}(),nr=function(){function t(t,e,r,n,i){var a,o;for(this.raw=t,this.xMin=e,this.yMin=r,this.xMax=n,this.yMax=i,this.compound=!0,this.glyphIDs=[],this.glyphOffsets=[],a=this.raw;o=a.readShort(),this.glyphOffsets.push(a.pos),this.glyphIDs.push(a.readUInt16()),32&o;)a.pos+=1&o?4:2,128&o?a.pos+=8:64&o?a.pos+=4:8&o&&(a.pos+=2)}return 1,8,32,64,128,t.prototype.encode=function(){var t,e,r;for(e=new Te(tr.call(this.raw.data)),t=0,r=this.glyphIDs.length;t<r;++t)e.pos=this.glyphOffsets[t];return e.data},t}(),ir=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return He(e,t),e.prototype.tag="loca",e.prototype.parse=function(t){var e,r;return t.pos=this.offset,e=this.file.head.indexToLocFormat,this.offsets=0===e?function(){var e,n;for(n=[],r=0,e=this.length;r<e;r+=2)n.push(2*t.readUInt16());return n}.call(this):function(){var e,n;for(n=[],r=0,e=this.length;r<e;r+=4)n.push(t.readUInt32());return n}.call(this)},e.prototype.indexOf=function(t){return this.offsets[t]},e.prototype.lengthOf=function(t){return this.offsets[t+1]-this.offsets[t]},e.prototype.encode=function(t,e){for(var r=new Uint32Array(this.offsets.length),n=0,i=0,a=0;a<r.length;++a)if(r[a]=n,i<e.length&&e[i]==a){++i,r[a]=n;var o=this.offsets[a],s=this.offsets[a+1]-o;s>0&&(n+=s)}for(var c=new Array(4*r.length),u=0;u<r.length;++u)c[4*u+3]=255&r[u],c[4*u+2]=(65280&r[u])>>8,c[4*u+1]=(16711680&r[u])>>16,c[4*u]=(4278190080&r[u])>>24;return c},e}(Re),ar=function(){function t(t){this.font=t,this.subset={},this.unicodes={},this.next=33}return t.prototype.generateCmap=function(){var t,e,r,n,i;for(e in n=this.font.cmap.tables[0].codeMap,t={},i=this.subset)r=i[e],t[e]=n[r];return t},t.prototype.glyphsFor=function(t){var e,r,n,i,a,o,s;for(n={},a=0,o=t.length;a<o;a++)n[i=t[a]]=this.font.glyf.glyphFor(i);for(i in e=[],n)(null!=(r=n[i])?r.compound:void 0)&&e.push.apply(e,r.glyphIDs);if(e.length>0)for(i in s=this.glyphsFor(e))r=s[i],n[i]=r;return n},t.prototype.encode=function(t,e){var r,n,i,a,o,s,c,u,l,h,f,d,p,g,m;for(n in r=Ge.encode(this.generateCmap(),"unicode"),a=this.glyphsFor(t),f={0:0},m=r.charMap)f[(s=m[n]).old]=s.new;for(d in h=r.maxGlyphID,a)d in f||(f[d]=h++);return u=function(t){var e,r;for(e in r={},t)r[t[e]]=e;return r}(f),l=Object.keys(u).sort((function(t,e){return t-e})),p=function(){var t,e,r;for(r=[],t=0,e=l.length;t<e;t++)o=l[t],r.push(u[o]);return r}(),i=this.font.glyf.encode(a,p,f),c=this.font.loca.encode(i.offsets,p),g={cmap:this.font.cmap.raw(),glyf:i.table,loca:c,hmtx:this.font.hmtx.raw(),hhea:this.font.hhea.raw(),maxp:this.font.maxp.raw(),post:this.font.post.raw(),name:this.font.name.raw(),head:this.font.head.encode(e)},this.font.os2.exists&&(g["OS/2"]=this.font.os2.raw()),this.font.directory.encode(g)},t}();M.API.PDFObject=function(){var t;function e(){}return t=function(t,e){return(Array(e+1).join("0")+t).slice(-e)},e.convert=function(r){var n,i,a,o;if(Array.isArray(r))return"["+function(){var t,i,a;for(a=[],t=0,i=r.length;t<i;t++)n=r[t],a.push(e.convert(n));return a}().join(" ")+"]";if("string"==typeof r)return"/"+r;if(null!=r?r.isString:void 0)return"("+r+")";if(r instanceof Date)return"(D:"+t(r.getUTCFullYear(),4)+t(r.getUTCMonth(),2)+t(r.getUTCDate(),2)+t(r.getUTCHours(),2)+t(r.getUTCMinutes(),2)+t(r.getUTCSeconds(),2)+"Z)";if("[object Object]"==={}.toString.call(r)){for(i in a=["<<"],r)o=r[i],a.push("/"+i+" "+e.convert(o));return a.push(">>"),a.join("\n")}return""+r},e}(),t.AcroForm=xt,t.AcroFormAppearance=Lt,t.AcroFormButton=gt,t.AcroFormCheckBox=yt,t.AcroFormChoiceField=ht,t.AcroFormComboBox=dt,t.AcroFormEditBox=pt,t.AcroFormListBox=ft,t.AcroFormPasswordField=Nt,t.AcroFormPushButton=mt,t.AcroFormRadioButton=vt,t.AcroFormTextField=wt,t.GState=C,t.ShadingPattern=O,t.TilingPattern=B,t.default=M,t.jsPDF=M,Object.defineProperty(t,"__esModule",{value:!0})}));
 //# sourceMappingURL=jspdf.umd.min.js.map
 
-</script></html>
+</script><!-- A2UX:BEGIN -->
+<style id="a2ux-css">
+/* ===== A² UX layer (29 Oct 2026): voice player and accessibility fixes ===== */
+/* voice player — one bar for every guide; the read-along captions sit inside it */
+#a2dock{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:96;width:calc(100% - 32px);max-width:880px;box-sizing:border-box;
+  background:rgba(15,24,38,.97);color:#e6ebf1;border:1px solid rgba(255,255,255,.10);border-left:4px solid var(--goldb);border-radius:12px;
+  padding:9px 14px 10px;box-shadow:0 12px 36px rgba(0,0,0,.42);font-family:Calibri,'Segoe UI',system-ui,Arial,sans-serif;}
+#a2dock[hidden]{display:none!important;}
+#a2dock.paused{border-left-color:#8a99ab;}
+#a2dock.low{bottom:12px;}
+.vd-row{display:flex;align-items:center;gap:8px;}
+.vd-b{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e6ebf1;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,transform .1s;}
+.vd-b:hover{background:rgba(255,255,255,.15);}
+.vd-b:active{transform:scale(.94);}
+.vd-play{width:40px;height:40px;background:var(--goldb);border-color:var(--goldb);color:var(--navy);}
+.vd-play:hover{background:#EDB54C;}
+.vd-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding:0 4px;}
+.vd-ttl{display:flex;align-items:baseline;gap:8px;font-size:12.5px;min-width:0;}
+.vd-name{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.vd-state{color:#FFD98A;font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;}
+.vd-time{margin-left:auto;color:#a9b8c8;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap;}
+.vd-seek{-webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;margin:0;cursor:pointer;--p:0%;}
+.vd-seek::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--goldb) var(--p),rgba(255,255,255,.2) var(--p));}
+.vd-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--goldb);margin-top:-4.5px;}
+.vd-seek::-moz-range-track{height:4px;border-radius:3px;background:rgba(255,255,255,.2);}
+.vd-seek::-moz-range-progress{height:4px;border-radius:3px;background:var(--goldb);}
+.vd-seek::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--goldb);}
+.vd-t{flex:0 0 auto;height:30px;min-width:44px;padding:0 9px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#d4dce5;
+  font:700 12px Calibri,Arial,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;}
+.vd-t:hover{background:rgba(255,255,255,.1);}
+.vd-cc[aria-pressed="false"]{color:#7f8fa1;text-decoration:line-through;}
+#a2dock button:focus-visible,#a2dock input:focus-visible{outline:2px solid #FFD98A;outline-offset:2px;}
+#a2dock #capbar{position:static;transform:none;left:auto;bottom:auto;width:auto;max-width:none;z-index:auto;background:none;border:0;
+  border-top:1px solid rgba(255,255,255,.09);border-radius:0;box-shadow:none;padding:7px 2px 0;margin-top:8px;pointer-events:none;}
+#a2dock.nocc #capbar{display:none!important;}
+body.a2paused .playing i,body.a2paused .playing b,body.a2paused .playing span{animation-play-state:paused!important;}
+@media (max-width:640px){
+  #a2dock{bottom:10px;width:calc(100% - 16px);padding:8px 10px;}
+  .vd-back{display:none;}
+  .vd-t{min-width:38px;padding:0 6px;}
+  .vd-time{font-size:11px;}
+  #a2dock #capbar{font-size:13px;}
+}
+
+/* ===== UI/UX audit fixes (29 Oct 2026) ===== */
+/* a visible keyboard focus ring everywhere: navy line + amber halo reads on both the paper and the navy surfaces */
+:focus-visible{outline:3px solid var(--navy)!important;outline-offset:2px!important;box-shadow:0 0 0 6px rgba(224,161,44,.55)!important;}
+header :focus-visible,.scr :focus-visible,.pgbar :focus-visible,#a2dock :focus-visible,.ov .mh :focus-visible{outline-color:#FFD98A!important;}
+.cell select:focus-visible,td :focus-visible{outline-offset:-3px!important;box-shadow:none!important;}   /* inside table cells the ring sits inside (cells clip outside) */
+/* readable small text (WCAG AA 4.5:1) in the brand's own gold, grey and teal */
+.idbar .you span{color:#5B6675!important;}
+.idbar .lnk{color:#236A5A;}
+td.rid .tag{font-size:10px;}
+tr.given td.rid .tag{color:#4F5864;} tr.clue td.rid .tag{color:#8A6114;} tr.own td.rid .tag{color:#A3402A;}
+.vlbl{font-size:9.5px;color:#8A6114;}
+.popenhint{font-size:10px;color:#8A6114;}
+.cell select.empty,td.csel select.empty,.netbox .nbsel select.empty,.netbox.p3 .nbrate select.empty,.netbox.p5 .nbctl select.empty,.ndsel select.empty,.netempty{color:#6B7480;}
+tr.given td.jm{color:#666C73;}
+.btn.finish{background:#8A6114;border-color:#8A6114;}
+.btn.finish:not(:disabled):hover{background:#74510F;border-color:#74510F;}
+.btn.finish:disabled{background:#E9E4D8;border-color:#DDD6C6;color:#7A7364;}
+.lo .bl{font-size:11px;flex-basis:96px;}
+option.ownopt,.faqsec{color:#8A6114;}   /* "✍ Write my own…" option + Help & FAQ section headings */
+.jmnote{font-size:12px;} .jmhint{font-size:12px;}
+/* the Risk ID column stays in view while the register scrolls sideways */
+table.reg td.rid,table.reg tr > th:first-child{position:sticky;left:0;z-index:3;}
+table.reg td.rid{box-shadow:inset -1px 0 0 var(--line);}
+table.reg tr > th:first-child{background:var(--paper);box-shadow:inset -1px 0 0 var(--line);}
+/* column help (ⓘ) works by keyboard and tap */
+.ci{cursor:help;}
+/* phones: the wrapped action bar (4 rows) must not pin itself over half the screen */
+@media (max-width:640px){footer{position:static!important;}}
+/* "Page tour" link: brings back a hidden page-tour banner */
+.idbar .lnk.a2tour{display:inline-flex;align-items:center;gap:4px;}
+.idbar .lnk.a2tour[hidden]{display:none;}
+
+/* reduced motion: keep every signal, drop the movement */
+@media (prefers-reduced-motion: reduce){
+  .pgbar:not(.pgseen),.pgbar:not(.pgseen) .pgbtn{animation:none!important;}
+  .kpulse{animation:none!important;box-shadow:0 0 0 3px var(--goldb)!important;}
+  #pgclick span{animation:none!important;opacity:.55;transform:scale(1)!important;}
+}
+
+/* ===== course app only (23 Dec 2026) ===== */
+.saved.bknote{color:#8A6114;} .saved.bknote.bkok{color:#5B6675;}
+.p6car{background:none;border:0;padding:4px 6px;margin:-4px 0;cursor:pointer;font-family:inherit;line-height:1;}
+#seatrestore{margin:14px 0 0;font-size:13.5px;}
+#seatrestore .lnk{background:none;border:0;padding:4px 0;color:#FFD98A;font:700 13.5px Calibri,Arial,sans-serif;text-decoration:underline;cursor:pointer;}
+.doneov .card.donecard{max-width:540px;} #donemsg{line-height:1.5;} #donemsg .dm{display:block;margin:10px 0 0;} #donemsg a{color:#FFD98A;}
+/* readable text in a filled-in register (WCAG AA 4.5:1); band and stage colors stay the same as the Excel file */
+.wrap .cell select.set,.wrap td.csel select.set,.wrap .netbox .nbsel select.set,.wrap .ndsel select.set{color:#4A5564;}
+.netbox .nbnote.merit{color:#665F52;}
+.netbox.p3 .nbtype.ini .nbty,.netbox.p4 .nbtype.ini .nbty{color:#55606C;}
+.ctNA{color:#5B6675!important;}
+.bnd-Extreme,.bnd-Extreme *{color:#13243B!important;}
+#tbody [style*="color:#B9831D"],#tbody [style*="color: rgb(185, 131, 29)"]{color:#8A6114!important;}
+#tbody [style*="color:#8a93a0"],#tbody [style*="color: rgb(138, 147, 160)"]{color:#5B6675!important;}
+#tbody td.rid b[role=button]{cursor:pointer;text-decoration:underline;text-decoration-color:#A9B2BD;text-underline-offset:3px;}
+/* phones: a short header, one swipeable row of parts, and the wrapped workspace bar */
+@media (max-width:640px){
+  header{position:relative;padding:12px 16px 10px;}
+  .htext{flex:1 1 100%;min-width:0;}
+  .askjm{position:absolute;top:10px;right:16px;padding:7px 11px;}
+  .askjm img,.askjm br{display:none;}
+  .askjm .t{font-size:0;line-height:1;} .askjm .t b{font-size:13px;}
+  .eyebrow{letter-spacing:.04em;font-size:10px;}
+  header h1{font-size:19px;}
+  .rail{flex-wrap:nowrap;overflow-x:auto;margin:9px -16px 0;padding:3px 16px 5px;scrollbar-width:thin;}
+  .stg{flex:0 0 auto;white-space:nowrap;padding:8px 10px;}
+  .idbar{flex-wrap:wrap;gap:6px 14px;padding:8px 16px;}
+  .idbar .lnk{padding:4px 0;}
+  .idbar .lnk.chg{margin-left:0;}
+  .pgbar{margin:8px 16px 2px;padding:8px 12px;}
+  .abwrap{padding:0 16px;} footer{padding:10px 16px;}
+}
+</style>
+<script id="a2ux">
+/* A² UX layer (course app, 23 Dec 2026): one voice player for every guide, plus keyboard and screen-reader fixes.
+   Built by module2_build/risklog_ux/build_layer.py from the demo's a2ux.js. Loads AFTER the app script and wraps
+   its globals; it never edits the app's own functions. */
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+var RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function $(id){return document.getElementById(id);}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+var ICON={
+  play:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+  back:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4.5v4h4"/><text x="12.4" y="15.3" font-size="7.4" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial">10</text></svg>',
+  book:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
+  caret:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  ret:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>'};
+
+var Ink={start:function(){}};   // the demo's hand-drawn circling is not used here
+
+/* ======================= 1 · voice player ======================= */
+// which guide owns an audio element (the app keeps one global per guide family)
+function owner(a){
+  try{if(a&&introAudio===a)return 'intro';}catch(e){}
+  try{if(a&&pgAudio===a)return 'page';}catch(e){}
+  try{if(a&&rowAudio===a)return 'row';}catch(e){}
+  try{if(a&&moveAudio===a)return 'move';}catch(e){}
+  return null;}
+function stopAllVoices(){['stopIntroGuide','stopRowAudio','stopPageGuide','stopMoveAudio'].forEach(function(n){
+  try{if(typeof window[n]==='function')window[n]();}catch(e){}});}
+window.a2StopAllVoices=stopAllVoices;
+
+var RATES=[1,1.25,1.5,0.85];
+var Dock={cur:null,userPaused:false,seeking:false,timer:0,lastPaused:null,
+  rate:RATES.indexOf(parseFloat(store('a2vrate')))>=0?parseFloat(store('a2vrate')):1,
+  cc:store('a2vcc')!=='0'};
+
+var dock=document.createElement('div');
+dock.id='a2dock';dock.setAttribute('role','region');dock.setAttribute('aria-label','Voice guide player');dock.hidden=true;
+dock.innerHTML='<div class="vd-row">'+
+  '<button type="button" class="vd-b vd-back" aria-label="Back 10 seconds" title="Back 10 seconds">'+ICON.back+'</button>'+
+  '<button type="button" class="vd-b vd-play" aria-label="Pause" title="Pause (Space)">'+ICON.pause+'</button>'+
+  '<button type="button" class="vd-b vd-stop" aria-label="Stop" title="Stop (Esc)">'+ICON.stop+'</button>'+
+  '<div class="vd-mid"><div class="vd-ttl"><span class="vd-name">Voice guide</span><span class="vd-state"></span><span class="vd-time">0:00 / 0:00</span></div>'+
+  '<input class="vd-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the voice guide"></div>'+
+  '<button type="button" class="vd-t vd-rate" aria-label="Playback speed" title="Playback speed">1×</button>'+
+  '<button type="button" class="vd-t vd-cc" aria-pressed="true" aria-label="Captions" title="Show or hide the captions">CC</button>'+
+  '</div>';
+document.body.appendChild(dock);
+var cap=$('capbar');if(cap)dock.appendChild(cap);            // the read-along captions now live inside the player
+var bPlay=dock.querySelector('.vd-play'),bStop=dock.querySelector('.vd-stop'),bBack=dock.querySelector('.vd-back'),
+    seek=dock.querySelector('.vd-seek'),nameEl=dock.querySelector('.vd-name'),stEl=dock.querySelector('.vd-state'),
+    timeEl=dock.querySelector('.vd-time'),bRate=dock.querySelector('.vd-rate'),bCC=dock.querySelector('.vd-cc');
+
+function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function rateLabel(r){return (r===1?'1':String(r))+'×';}
+function paintCC(){dock.classList.toggle('nocc',!Dock.cc);bCC.setAttribute('aria-pressed',Dock.cc?'true':'false');}
+function paint(){var a=Dock.cur;if(!a)return;
+  var d=isFinite(a.duration)?a.duration:0;
+  timeEl.textContent=fmt(a.currentTime)+' / '+fmt(d);
+  if(!Dock.seeking){var p=d?a.currentTime/d:0;seek.value=String(Math.round(p*1000));seek.style.setProperty('--p',(p*100).toFixed(1)+'%');}
+  var paused=!!a.paused;
+  if(paused!==Dock.lastPaused){Dock.lastPaused=paused;
+    bPlay.innerHTML=paused?ICON.play:ICON.pause;
+    bPlay.setAttribute('aria-label',paused?'Resume':'Pause');bPlay.title=paused?'Resume (Space)':'Pause (Space)';
+    stEl.textContent=paused?'Paused':'';dock.classList.toggle('paused',paused);
+    document.body.classList.toggle('a2paused',paused);}}
+function rowCode(rid){if(!rid)return '';
+  var el=document.getElementById('row-'+rid)||document.getElementById('crisk-'+rid);
+  var m=el&&(el.textContent||'').match(/\bR\d{1,3}\b/);return m?m[0]:String(rid);}
+function labelFor(a){var o=owner(a);
+  var S=['','Course overview','The job — Midtown MOB','Meet Jack Mo','Your seat'];
+  if(o==='intro'){var n=0;try{n=introN;}catch(e){}return 'Page guide · '+(S[n]||'Intro');}
+  if(o==='page'){var p=1;try{p=state.part||1;}catch(e){}return 'Page tour · Part '+p;}
+  if(o==='row'){var r='';try{r=rowAudioRid;}catch(e){}return 'Voice guide · '+(rowCode(r)||'this risk');}
+  if(o==='move'){var k='';try{k=moveAudioK;}catch(e){}var i=['feat','mit','impact','liab'].indexOf(k);return 'Writing guide · move '+(i>=0?i+1:'');}
+  return 'Voice guide';}
+function pauseVideos(){document.querySelectorAll('video').forEach(function(v){if(!v.paused){try{v.pause();}catch(e){}}});}
+
+function show(a){
+  if(Dock.cur!==a){Dock.cur=a;Dock.lastPaused=null;nameEl.textContent=labelFor(a);}
+  Dock.userPaused=false;
+  try{if(a.playbackRate!==Dock.rate)a.playbackRate=Dock.rate;}catch(e){}
+  dock.hidden=false;document.body.classList.add('a2voice');paint();pauseVideos();Ink.start();
+  dock.classList.toggle('low',overlayOpen()||!!document.querySelector('.scr.on'));avoidChat();
+  if(!Dock.timer)Dock.timer=setInterval(watch,400);}
+function hide(){Dock.cur=null;Dock.userPaused=false;Dock.lastPaused=null;dock.hidden=true;
+  document.body.classList.remove('a2voice','a2paused');clearInterval(Dock.timer);Dock.timer=0;Ink.start();}
+function overlayOpen(){return [].some.call(document.querySelectorAll('.ov,.lightbox,#faqov,.doneov'),function(o){return getComputedStyle(o).display!=='none';});}
+// the floating Jack Mo chat and the player bar never overlap: the bar moves into the free space beside the chat
+function avoidChat(){dock.style.left='';dock.style.width='';
+  var p=document.getElementById('jmchat');if(!p||p.hidden||innerWidth<=640)return;
+  var c=p.getBoundingClientRect(),d=dock.getBoundingClientRect();
+  if(!(c.left<d.right&&c.right>d.left&&c.top<d.bottom&&c.bottom>d.top))return;
+  var L=c.left>innerWidth-c.right?[0,c.left]:[c.right,innerWidth],fw=L[1]-L[0];if(fw<360)return;
+  dock.style.width=Math.min(880,fw-32)+'px';dock.style.left=(L[0]+fw/2)+'px';}
+function watch(){if(!Dock.cur||!owner(Dock.cur)){hide();return;}   // the app stopped it (another guide, part switch, ✕) -> close the player
+  dock.classList.toggle('low',overlayOpen()||!!document.querySelector('.scr.on'));   // a window or an intro page is open -> sit at the very bottom
+  avoidChat();}
+var STOPS={intro:'stopIntroGuide',page:'stopPageGuide',row:'stopRowAudio',move:'stopMoveAudio'};
+var live=new Set();                                            // every guide audio made so far that has not finished
+function srcOf(a){return a.currentSrc||a.src||'';}
+// captions always follow the voice that is actually speaking (another guide's clean-up used to blank them)
+function syncCaptions(a){try{var want=(DATA.sent||{})[clipName(srcOf(a))]||null;
+  if(want&&capList!==want){capStart(srcOf(a));capTick(a.currentTime);}}catch(e){}}
+// safety net: one voice at a time, whoever started it
+function silenceOthers(a){var mine=owner(a),stopped=false;
+  live.forEach(function(x){if(x===a||x.paused)return;var o=owner(x);
+    if(o&&o!==mine&&typeof window[STOPS[o]]==='function'){try{window[STOPS[o]]();stopped=true;}catch(e){}}
+    else if(!o||o!==mine){try{x.pause();}catch(e){}}});
+  if(stopped)syncCaptions(a);}
+function adopt(a){
+  try{a.defaultPlaybackRate=Dock.rate;a.playbackRate=Dock.rate;}catch(e){}
+  live.add(a);
+  a.addEventListener('play',function(){silenceOthers(a);show(a);syncCaptions(a);});
+  a.addEventListener('pause',function(){if(a!==Dock.cur)return;if(Dock.userPaused){paint();return;}
+    setTimeout(function(){if(a===Dock.cur&&a.paused&&!Dock.userPaused)hide();},90);});
+  a.addEventListener('ended',function(){live.delete(a);if(a===Dock.cur)hide();});
+  a.addEventListener('error',function(){live.delete(a);if(a===Dock.cur)hide();});
+  a.addEventListener('timeupdate',function(){if(a!==Dock.cur)return;paint();if(!a.paused)syncCaptions(a);});
+  a.addEventListener('loadedmetadata',function(){if(a===Dock.cur)paint();});}
+// every guide is created with `new Audio(src)` -> adopt each one as it is made
+var NativeAudio=window.Audio;
+function A2Audio(src){var a=(arguments.length?new NativeAudio(src):new NativeAudio());adopt(a);return a;}
+A2Audio.prototype=NativeAudio.prototype;
+window.Audio=A2Audio;
+
+function toggle(){var a=Dock.cur;if(!a)return;
+  if(a.paused){Dock.userPaused=false;var p=a.play();if(p&&p.catch)p.catch(function(){});}
+  else{Dock.userPaused=true;a.pause();}
+  paint();}
+function stop(){Dock.userPaused=false;stopAllVoices();hide();}
+bPlay.onclick=toggle;bStop.onclick=stop;
+bBack.onclick=function(){var a=Dock.cur;if(a){a.currentTime=Math.max(0,a.currentTime-10);paint();}};
+seek.addEventListener('input',function(){var a=Dock.cur;if(!a||!isFinite(a.duration))return;Dock.seeking=true;
+  var p=(+seek.value)/1000;seek.style.setProperty('--p',(p*100).toFixed(1)+'%');a.currentTime=p*a.duration;
+  timeEl.textContent=fmt(a.currentTime)+' / '+fmt(a.duration);});
+seek.addEventListener('change',function(){Dock.seeking=false;paint();});
+bRate.textContent=rateLabel(Dock.rate);
+bRate.onclick=function(){var i=(RATES.indexOf(Dock.rate)+1)%RATES.length;Dock.rate=RATES[i];store('a2vrate',String(Dock.rate));
+  bRate.textContent=rateLabel(Dock.rate);var a=Dock.cur;if(a){try{a.defaultPlaybackRate=Dock.rate;a.playbackRate=Dock.rate;}catch(e){}}};
+bCC.onclick=function(){Dock.cc=!Dock.cc;store('a2vcc',Dock.cc?'1':'0');paintCC();};
+paintCC();
+document.addEventListener('keydown',function(e){
+  if(!Dock.cur||e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target,tag=((t&&t.tagName)||'').toLowerCase();
+  if(/^(input|textarea|select)$/.test(tag)||(t&&t.isContentEditable))return;
+  if(e.key==='Escape'){stop();return;}
+  if((e.key===' '||e.code==='Space')&&!/^(button|a|summary)$/.test(tag)){e.preventDefault();toggle();}});
+// a scene video and a guide never talk over each other
+document.addEventListener('play',function(e){var t=e.target;if(t&&t.tagName==='VIDEO'&&Dock.cur)stop();},true);
+
+// the in-place buttons (▶ on a row, the page tour, the intro "Listen") now pause / resume their own guide
+function wrapToggle(name,same){var f=window[name];if(typeof f!=='function'||f.__a2)return;
+  var w=function(){var args=arguments;
+    if(Dock.cur&&same.apply(null,args)){var ev=args[args.length-1];
+      if(ev&&typeof ev.stopPropagation==='function')ev.stopPropagation();toggle();return;}
+    stopAllVoices();                                            // a new guide always silences every other one first (the row ▶ used to leave the page tour talking)
+    return f.apply(this,args);};
+  w.__a2=true;window[name]=w;}
+wrapToggle('playIntroGuide',function(n){try{return !!introAudio&&introAudio===Dock.cur&&introN===n;}catch(e){return false;}});
+wrapToggle('playPageGuide',function(){try{return !!pgAudio&&pgAudio===Dock.cur;}catch(e){return false;}});
+wrapToggle('playRowAudio',function(rid){try{return !!rowAudio&&rowAudio===Dock.cur&&rowAudioRid===rid;}catch(e){return false;}});
+wrapToggle('playRowAudio2',function(rid){try{return !!rowAudio&&rowAudio===Dock.cur&&rowAudioRid===rid;}catch(e){return false;}});
+wrapToggle('playMoveGuide',function(k){try{return !!moveAudio&&moveAudio===Dock.cur&&moveAudioK===k;}catch(e){return false;}});
+var pgb=$('pgbtn');if(pgb)pgb.onclick=function(){playPageGuide();};   // it held a direct reference to the unwrapped function
+
+/* ======================= 5 · UI/UX audit fixes (29 Oct 2026) ======================= */
+// 5a. every dropdown in the register has a spoken name ("R38 Category"); every column ⓘ opens by keyboard or tap
+var FIELDN={category:'Category',cause:'Cause',event:'Event (risk)',consequence:'Consequence',owner:'Owner',trigger:'Trigger'};
+function ridOf(el){for(var p=el;p&&p!==document.body;p=p.parentElement){var m=p.id&&/R\d{1,3}/.exec(p.id);if(m)return m[0];}return '';}
+function titleHead(t){var m=/^([A-Z][A-Z /&()-]{2,40}?)\s+[—-]/.exec(t||'');return m?m[1].charAt(0)+m[1].slice(1).toLowerCase():'';}
+function lineName(k){var c=k.charAt(0)==='c',i=+k.slice(1);return i?('parallel '+(c?'cause ':'effect ')+i):(c?'initial cause':'initial effect');}
+function nameFor(el){var d=el.dataset,i=+d.i;
+  if(d.kind)return 'parallel '+(d.kind==='pc'?'cause ':'effect ')+(i+1);
+  if(d.rt)return lineName(d.k)+', '+(d.k.charAt(0)==='c'?'probability':'impact')+' in '+(['Pre-Con','Substructure','Superstructure','Fit-out and Closeout'][i]||'phase '+(i+1));
+  if(d.rsp)return lineName(d.k)+', '+({t:'response type',a:'action',r:'residual'}[d.f]||'response');
+  if(d.ctl)return lineName(d.k)+', control in '+(CTL_STAGES[i]||'stage '+(i+1));
+  return titleHead(el.title);}
+function labelControls(){
+  [].forEach.call(document.querySelectorAll('.wrap select:not([aria-label]),.wrap textarea:not([aria-label])'),function(el){
+    if(el.id&&document.querySelector('label[for="'+el.id+'"]'))return;
+    if(!el.closest('#tbody,#frozenbody,.netbox,td'))return;
+    var f=el.getAttribute('data-f')||el.getAttribute('data-kind'),rid=ridOf(el);
+    el.setAttribute('aria-label',((rid?rid+' ':'')+(FIELDN[f]||nameFor(el)||'answer')).trim());});
+  [].forEach.call(document.querySelectorAll('.ci:not([tabindex])'),function(c){var th=c.closest('th');
+    c.setAttribute('tabindex','0');c.setAttribute('role','button');
+    c.setAttribute('aria-label','About the '+((th&&th.textContent)||'').replace(/\s*i\s*$/,'').trim()+' column');});}
+var hp=$('helppop');if(hp)hp.setAttribute('role','tooltip');
+function showHelpFor(c){c.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));c.setAttribute('aria-describedby','helppop');}
+function hideHelp(){if(hp)hp.style.display='none';}
+document.addEventListener('focusin',function(e){var c=e.target.closest&&e.target.closest('.ci');if(c)showHelpFor(c);});
+document.addEventListener('focusout',function(e){if(e.target.closest&&e.target.closest('.ci'))hideHelp();});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.ci');   // a tap shows it (phones and tablets have no hover); a tap elsewhere hides it
+  if(c)showHelpFor(c);else if(hp&&getComputedStyle(hp).display!=='none')hideHelp();});
+document.addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('.ci');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showHelpFor(c);}});
+
+// 5b. the PART 1..6 tabs are reachable and usable from the keyboard
+function railA11y(){[].forEach.call(document.querySelectorAll('#rail .stg'),function(s){var on=s.classList.contains('on'),u=s.classList.contains('unlocked');
+  s.setAttribute('role','button');s.setAttribute('tabindex','0');
+  if(on)s.setAttribute('aria-current','page');else s.removeAttribute('aria-current');
+  if(u)s.removeAttribute('aria-disabled');else s.setAttribute('aria-disabled','true');});}
+document.addEventListener('keydown',function(e){var s=e.target.closest&&e.target.closest('#rail .stg');
+  if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(s.classList.contains('unlocked'))s.click();}});
+var a11yT=0;function a11yPass(){clearTimeout(a11yT);a11yT=setTimeout(function(){labelControls();railA11y();rowKeys();},60);}
+new MutationObserver(a11yPass).observe(document.querySelector('.wrap')||document.body,{childList:true,subtree:true});
+a11yPass();
+
+// 5c. pop-up windows behave like dialogs: focus moves in, Tab stays inside, Esc closes, focus returns to the button that opened it
+var DLG=[{id:'ov',close:function(){if(typeof closeModal==='function')closeModal();},label:'mtitle'},
+         {id:'faqov',close:function(){var b=$('faqclose');if(b)b.click();},name:'Help and FAQ'},
+         {id:'lb',close:function(){$('lb').style.display='none';},name:'Scene photo, full size'},
+         {id:'confirmov',close:function(){var b=$('confirmCancel');if(b)b.click();},label:'confirmhdr'},
+         {id:'doneov',close:function(){var b=$('goback');if(b)b.click();},label:'donehdr'},
+         {id:'ownov',close:function(){var b=$('owncancel');if(b)b.click();},name:'Write your own'}];
+function shown(el){return !!el&&getComputedStyle(el).display!=='none';}
+function focusables(el){return [].filter.call(el.querySelectorAll('button,[href],input,select,textarea,video[controls],[tabindex]:not([tabindex="-1"])'),
+  function(x){return !x.disabled&&x.getClientRects().length>0;});}
+DLG.forEach(function(d){var el=$(d.id);if(!el)return;d.node=el;
+  el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  if(d.label)el.setAttribute('aria-labelledby',d.label);else el.setAttribute('aria-label',d.name);
+  if(d.id==='lb')el.setAttribute('tabindex','-1');
+  d.was=shown(el);
+  new MutationObserver(function(){var now=shown(el);if(now===d.was)return;d.was=now;
+    if(now){var a=document.activeElement;d.opener=(a&&a!==document.body&&!el.contains(a))?a:null;
+      setTimeout(function(){if(el.contains(document.activeElement))return;var pref=el.querySelector('.x,#faqclose,#ownta'),f=focusables(el);
+        (pref||f[0]||el).focus({preventScroll:true});},40);}
+    else{var o=d.opener;d.opener=null;if(o&&o.isConnected&&o.getClientRects().length)try{o.focus({preventScroll:true});}catch(e){}}
+  }).observe(el,{attributes:true,attributeFilter:['style','class']});});
+function topDialog(){var open=DLG.filter(function(d){return d.node&&shown(d.node);});
+  open.sort(function(a,b){return (parseInt(getComputedStyle(b.node).zIndex,10)||0)-(parseInt(getComputedStyle(a.node).zIndex,10)||0);});
+  return open[0]||null;}
+document.addEventListener('keydown',function(e){
+  var inSide=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#jmchat,#a2dock');   // the chat and the voice player stay usable on top
+  if(e.key==='Escape'){if(hp&&shown(hp))hideHelp();if(inSide)return;var d=topDialog();
+    if(d){e.preventDefault();e.stopImmediatePropagation();d.close();}return;}
+  if(e.key==='Tab'&&!inSide){var d2=topDialog();if(!d2)return;var f=focusables(d2.node);
+    if(!f.length){e.preventDefault();return;}
+    var first=f[0],last=f[f.length-1],a=document.activeElement;
+    if(!d2.node.contains(a)){e.preventDefault();first.focus();}
+    else if(e.shiftKey&&a===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}}},true);
+
+// 5d. hiding the page-tour banner is no longer a dead end: a "Page tour" link brings it back
+var pgx=$('pgx');if(pgx){pgx.title='Hide this banner (bring it back with “Page tour” in the bar above)';pgx.setAttribute('aria-label','Hide the page tour banner');}
+var tour=document.createElement('button');tour.type='button';tour.className='lnk a2tour';tour.hidden=true;
+tour.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Page tour</span>';
+tour.title='Play the voice tour of this page';
+var faqb=$('faqbtn');if(faqb&&faqb.parentNode)faqb.parentNode.insertBefore(tour,faqb);
+tour.onclick=function(){try{state['pgHidden'+pgKey()]=false;persist();}catch(e){}if(typeof refreshPageBar==='function')refreshPageBar();
+  if(typeof playPageGuide==='function')playPageGuide();};
+function syncTour(){var bar=$('pgbar'),has=false;try{has=!!(curPageGuide()||{}).audio;}catch(e){}tour.hidden=!(has&&bar&&bar.style.display==='none');}
+var rpb=window.refreshPageBar;if(typeof rpb==='function'&&!rpb.__a2){var wr=function(){var r=rpb.apply(this,arguments);syncTour();return r;};wr.__a2=true;window.refreshPageBar=wr;}
+if(pgx)pgx.addEventListener('click',function(){setTimeout(syncTour,0);});
+syncTour();
+
+/* ======================= course app only (23 Dec 2026) ======================= */
+// phones: keep the open part in view in the swipeable row of tabs
+function railInView(){var r=$('rail'),on=r&&r.querySelector('.stg.on');if(on&&r.scrollWidth>r.clientWidth+4)r.scrollLeft=Math.max(0,on.offsetLeft-r.offsetLeft-16);}
+var rr=window.renderRail;if(typeof rr==='function'&&!rr.__a2){var wrr=function(){var x=rr.apply(this,arguments);railInView();return x;};wrr.__a2=true;window.renderRail=wrr;}
+railInView();
+// Parts 2-5: open a risk's work area from the keyboard (the row itself only answers a mouse click)
+function rowKeys(){[].forEach.call(document.querySelectorAll('#tbody tr[id^="crisk-"]'),function(tr){var b=tr.querySelector('td.rid b');if(!b||!tr.onclick)return;
+  b.setAttribute('role','button');b.setAttribute('tabindex','0');b.setAttribute('aria-expanded',tr.classList.contains('open')?'true':'false');
+  b.setAttribute('aria-label',b.textContent.trim()+', open or close its work area');});}
+document.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('#tbody td.rid b[role=button]');
+  if(!b||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();var id=b.closest('tr').id;b.click();
+  setTimeout(function(){rowKeys();var n=document.querySelector('#'+id+' td.rid b');if(n)n.focus({preventScroll:true});},30);});
+})();
+</script>
+<!-- A2UX:END -->
+</html>
