@@ -149,7 +149,7 @@ Students on Part 2 speak for ONE lens through upstream, midstream and downstream
 |---|---|
 | Material | ≈ **58,000 board feet of kiln-dried SPF 2× lumber** plus **21,000 SF of plywood sheathing** and roof trusses; from a yard **12 miles** away; the mills are **180–260 miles** north and west |
 | Deliveries | **18 deliveries** over the framing period, mostly small mixed loads (studs, plates, sheathing, blocking) — **≈ 40 SKUs** on the purchase orders |
-| Labour | crew of **8 local carpenters** from the county, **9 weeks** of framing, ≈ **4,600 labour-hours** on site; **2 apprentice places** under the owner's community benefit plan |
+| Labour | crew of **8 local carpenters** from the county, **9 weeks** of framing, ≈ **2,900 labour-hours** on site; **2 apprentice places** under the owner's community benefit plan |
 | Site | nailing and saws at **84 dBA at 50 ft**; cutting waste ≈ **11% of lumber by volume** to the dumpster; **3 weeks longer to dry-in** than the panel option |
 | Quality | ≈ **6% of studs rejected** on site for twist and wane; rework and re-milling are the hidden cost the bid never shows |
 | Money | shell **$1.18 M** delivered and installed; general conditions **$9,800 per week** while the pavilion is open to weather |
@@ -165,15 +165,15 @@ Students on Part 2 speak for ONE lens through upstream, midstream and downstream
 | Resin system | the plant's standard is **polyurethane, no added formaldehyde (NAUF), E1-class**; melamine-urea-formaldehyde available on request; low-VOC finishes specified for the childcare rooms |
 | Chain of custody | **FSC-certified supply at +4%** on the timber price, sourced within **300 miles of the plant**; the EPD is on file |
 | Carbon | **CLT EPD: ≈ 110 kg CO₂e per m³ cradle-to-gate, with ≈ 720 kg CO₂e per m³ of biogenic carbon stored**; kiln-dried SPF ≈ **60 kg CO₂e per m³** plus sheathing and fasteners; haul at ≈ **1.7 kg CO₂e per truck-mile** |
-| Deliveries and lifts | **9 truck loads**; **60-ton mobile crane for 4 days at $2,400 per day** with operator and rigger; ≈ **64 picks**; exclusion zone stops the adjacent MOB trades ≈ **2 hours per lift day** |
-| Labour | **erection crew of 5 from the fabricator (out of state)** plus one local supervisor; **6 working days** to structure, ≈ **720 labour-hours** on site; **dry-in 3 weeks earlier** than stick |
-| Moisture | owner's action threshold **16% MC**; temporary roof, edge sealing and daily readings priced at **$18,000**; a wetted panel is dried in place, not replaced, below 20% |
+| Deliveries and lifts | **9 truck loads**; **60-ton mobile crane for 4 days at $2,400 per day** with operator and rigger; ≈ **100 picks**; exclusion zone stops the adjacent MOB trades ≈ **2 hours per lift day** |
+| Labour | **erection crew of 5 from the fabricator (out of state)** plus one local supervisor; **6 working days** to structure, ≈ **290 labour-hours** on site; **dry-in 3 weeks earlier** than stick |
+| Moisture | owner's action threshold **16% MC**; temporary roof, edge sealing and daily readings priced at **$18,000**, already in the shell price below; a wetted panel is dried in place, not replaced, below 20% |
 | Money | shell **$1.41 M** delivered and installed (**+$230k, +19%** on the shell); general-conditions saving **6 weeks × $9,800 = $59k**; exposed CLT ceilings save ≈ **$64k** of gypsum ceilings; **design for disassembly** (bolted connections, panel IDs) **+$9k**; builder's risk **+38%** on the pavilion's policy ≈ **+$11k**, with a fire-watch during erection |
 | Airtightness and comfort | **ACH50 target 1.5**, blower-door test right after dry-in; childcare rooms run at **40–60% relative humidity** |
 | Fire | exposed CLT with a **1.5-inch char allowance** reaches the 1-hour rating; the fire marshal accepted it with sprinklers; no local timber loss history, so the insurer's premium is a quote, not data |
 | Downstream | exposed structure inspected by eye; panel IDs mapped to drawings; **no regional resale market for used CLT panels today** |
 
-- **Owner thresholds on the pavilion:** the pavilion is the one place I made embodied carbon a contract number — **≤ 40 kg CO₂e per SF of structure**, cradle-to-gate plus haul, reported at handover; **ACH50 1.5**; **16% MC** action level; **2 apprentices**; **75 dBA** at the line; deliveries only in booked windows past the clinic.
+- **Owner thresholds on the pavilion:** the pavilion is the one place I made embodied carbon a contract number — **≤ 6 kg CO₂e per SF of structure**, cradle-to-gate plus haul, reported at handover; **ACH50 1.5**; **16% MC** action level; **2 apprentices**; **75 dBA** at the line; deliveries only in booked windows past the clinic.
 - **What the numbers do to each other — facts, not a verdict:** the shell is **$1.18 M against $1.41 M**; the schedule and ceiling savings (**$59k + $64k**) and the insurance and disassembly costs (**$11k + $9k**) bring the gap to roughly **$127k**. The carbon column depends on whether a student counts the stored biogenic carbon, and on the **230-mile haul against 12**. The people column depends on whether **8 local carpenters for 9 weeks** or **5 travelling erectors for 6 days** is the better outcome for the county — and on **84 dBA against 70** at a clinic door 55 ft away. All of that is theirs to argue.
 - **Decision status:** open. Due at 60% design; Jack and I do not agree (Section G).
 
@@ -213,13 +213,13 @@ Students on Part 3 speak for ONE lens (environmental, social or economic) throug
 | People | one **travelling install crew of 6** rotates between plots; on-site labour falls from ≈ 20 to ≈ 8; the owner's grievance hotline is the same one the MOB uses |
 
 - **Owner thresholds on this development:** **14 t CO₂e per home shell** (mix + power + transport, reported per home); **no more than 6 deliveries per home during school hours**; **25% local hire** across site labour; 65 dBA at night. LEED for Homes is **not** pursued — the target is **ENERGY STAR plus an envelope 20% better than code**.
-- **What the numbers do to each other — state these as facts, never as a verdict:** the mix alone is ≈ **15 t CO₂e per home on either route** at 0.31 kg/kg, which is **above my cap by itself**, so the cap is met by the binder (Part 1's lesson) before it is met by where we print. Generator versus grid-plus-haulage is ≈ **3.3 t against ≈ 1.35 t**. Per-home cost is near parity once rework, shelters, fuel and the general-conditions saving are all in — **$46,000 against $47,300 less $3,450**. Which of those a student weighs first depends on the lens they chose, and that is theirs to argue.
+- **What the numbers do to each other — state these as facts, never as a verdict:** the mix alone is ≈ **17 t CO₂e per home on either route** at 0.31 kg/kg, which is **above my cap by itself**, so the cap is met by the binder (Part 1's lesson) before it is met by where we print. Generator versus grid-plus-haulage is ≈ **3.3 t against ≈ 1.35 t**. Per-home cost is near parity once rework, shelters, fuel and the general-conditions saving are all in — **$46,000 against $47,300 less $3,450**. Which of those a student weighs first depends on the lens they chose, and that is theirs to argue.
 - **Decision status:** open. It is due at design freeze, and Jack and I do not yet agree (Section G).
 
 ### Part 4 · Wet vs Dry Construction
 Students on Part 4 speak for ONE lens (environmental, social or economic) through upstream, midstream and downstream, and every round asks them to add a point their dossier does not make and to put one of my figures in it. The live case is **the MOB tenant fit-out**. Give the figures below plainly, first time asked; never say which lens is right.
 
-- **Tenant fit-out is about 118,000 SF across six floors.** **What is built:** **dry** throughout above level one — light-gauge steel stud with gypsum board, roughly **62,000 LF of stud partition** and about **1.1 million SF of board face**. **Wet** construction only where it must be: CMU at the level-one shafts, the stair enclosures, and the generator and electrical rooms — **≈ 9,400 SF of blockwork**, laid by a crew of **six masons**.
+- **Tenant fit-out is about 118,000 SF across six floors.** **What is built:** **dry** throughout above level one — light-gauge steel stud with gypsum board, roughly **13,500 LF of stud partition** and about **240,000 SF of board face**. **Wet** construction only where it must be: CMU at the level-one shafts, the stair enclosures, and the generator and electrical rooms — **≈ 9,400 SF of blockwork**, laid by a crew of **six masons**.
 - **Why dry won here, in order of weight:** (1) the **tenant move-in date is fixed** — wet systems need cure and dry-out, roughly **three weeks per floor** added before flooring could start, **18 weeks across six floors**; (2) medical fit-out needs **stable relative humidity** before resilient flooring, casework and equipment calibration; (3) **the imaging suite next door cannot take masonry-saw vibration**, and we have had one call; (4) dust — an occupied clinic 40 ft away sets the indoor-air-quality bar for the whole site.
 - **What dry costs us over 25 years:** less mass, so less thermal and acoustic performance per inch, and partitions that a tenant can and will move — which is also the point. Medical tenants reconfigure; we plan on **a partial refit every 4 to 6 years per tenancy**.
 
@@ -241,7 +241,7 @@ Students on Part 4 speak for ONE lens (environmental, social or economic) throug
 | The plants | gypsum board from one plant **95 miles** away (EPD on file, **≈ 2.1 kg CO₂e per m²** of ½-inch board, paper facing from certified mills); studs roll-formed **40 miles** away from **electric-arc-furnace steel at 68% recycled content** |
 | Deliveries | boards and studs bundled on returnable pallets — **≈ 6 truck loads per floor**, booked windows past the clinic |
 | Labour | drywall subcontractor crew of **14 installers and finishers**, **62% from the county**, plus two travelling supervisors; wage transparency and time records are contract conditions |
-| Productivity | ≈ **320 SF of boarded wall per crew-day**; a floor framed and boarded in **9 working days**; finishes follow immediately |
+| Productivity | ≈ **320 SF of boarded wall per crew-day** for a two-person crew; a floor framed and boarded in **9 working days**; finishes follow immediately |
 | Waste | board offcuts **9% by area** on the first floor, **6%** once cutting schedules were issued; a gypsum recycler **60 miles** away takes clean, unpainted offcuts only; steel offcuts to scrap at **$210 per ton** |
 | Site | screw guns and board saws with extraction, **70 dBA at 50 ft**; the slab stays dry; **HEPA extraction on every cutting tool** |
 | Money | **$19.40 per SF of wall** installed and finished; framework agreement with the board supplier fixed for **12 months**; **design freeze 8 weeks before boarding** of each floor; a change after freeze re-prices at **$3.10 per SF** |
@@ -327,7 +327,7 @@ Answer these with the honest "we have not established that, and here is how I wo
 - **Resale value of a printed home in this county** (Part 3). No comparable sales exist. The appraiser will tell us in year three.
 - **Insurer pricing of printed structures** (Part 3). No loss history; the two quotes we hold are 19% apart.
 - **A second-hand market for wall modules** (Part 3). None today. The take-back clause is the only buyer.
-- **Whether the city grants a 6 a.m. start for quiet machines** (Part 5). The permit allows 7 a.m. to 7 p.m.; an early-start variance has been asked for, not granted.
+- **Whether the city grants a 6 a.m. start for quiet machines** (Part 5). The permit allows 7 a.m. to 6 p.m. on weekdays; an early-start variance has been asked for, not granted.
 - **What a three-year-old electric excavator will be worth** (Part 5). The dealer will not quote a buy-back price beyond the battery take-back.
 - **Whether the crane and the chargers can share the temporary service at peak** (Part 5). The electrical engineer says only with a load-management controller, which nobody has priced yet.
 
