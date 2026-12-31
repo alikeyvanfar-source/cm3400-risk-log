@@ -424,7 +424,7 @@
 </table></div>
 <div class="scroll"><table class="reg" id="reg">
   <colgroup id="cg"><col class="c-rid"><col class="c-cat"><col class="c-cause"><col class="c-event"><col class="c-cons"><col class="c-own"><col class="c-trig"><col class="c-jm"><col class="c-ph"></colgroup>
-  <tbody id="tbody"><tr><td><div class="note">Pick your Group and Team member above — your five register rows load here, exactly as in the group file.</div></td></tr></tbody>
+  <tbody id="tbody"><tr><td><div class="note">Pick your Group and Team member above — your five register rows load here.</div></td></tr></tbody>
 </table></div>
 <div class="abwrap" id="abwrap"></div>
 
@@ -438,7 +438,7 @@
   <div class="bar"><i id="barfill"></i></div>
   <span class="sepv"></span>
   <button class="btn sm" id="expjson" title="Download your work as a small .json file. Later, use ⬆ Restore to load it back — handy to move your work to another computer or keep a safety copy.">⬇ Backup (.json)</button>
-  <button class="btn sm" id="expcsv" title="Download your whole register as a real Excel workbook (.xlsx) — the same layout as the group register file, your five risks only.">⬇ Excel (.xlsx)</button>
+  <button class="btn sm" id="expcsv" title="Download your whole register as a real Excel workbook (.xlsx) — your five risks only.">⬇ Excel (.xlsx)</button>
   <button class="btn sm" id="import" title="Load a Backup (.json) file you saved earlier — brings that saved work back into the app. Use it to continue on another computer, or to recover your rows if they were lost or cleared. (Different from Undo, which just steps back through this session.)">⬆ Restore (.json)</button>
   <button class="btn sm" id="p6pdfbtn" style="display:none" title="Download your Part 6 narrative as a PDF — the one file you submit to D2L.">📄 Narrative (.pdf)</button>
   <span class="saved" id="savedmsg"></span>
@@ -518,7 +518,7 @@
   <button class="introplay" id="ipb4" onclick="playIntroGuide(4)" style="display:none">▶ Listen — claiming your seat</button>
   <p class="eyebrow2">Take your seat on the team</p>
   <h1>Who are you on this team?</h1>
-  <p class="lead">Pick your <b>semester, class, Group and Team-member ID</b> — exactly as assigned in D2L / your group file. This is your seat on the risk team: from here on you'll only see and edit <b>your own part of the group project</b>.</p>
+  <p class="lead">Pick your <b>semester, class, Group and Team-member ID</b> — exactly as listed on the team roster in D2L. This is your seat on the risk team: from here on you'll only see and edit <b>your own part of the group project</b>.</p>
   <div class="idrow">
     <div><label for="sem">Semester</label><select id="sem"><option value="">—</option></select></div>
     <div><label for="yr">Year</label><select id="yr"><option value="">—</option></select></div>
@@ -536,7 +536,7 @@
   </div>
   <p id="seatrestore">Started on another computer? <button type="button" class="lnk" onclick="document.getElementById('fileimp').click()">⬆ Restore my backup (.json)</button> and skip this page.</p>
   <p>Your assignment: <b>2 risks are handed to you</b> (just classify them), <b>2 come with a Jack Mo clue</b>, and <b>1 you find yourself</b> — five risks in all.</p>
-  <p style="font-size:13px;color:#aebccb">⚠ Make sure this matches your <b>real team-membership assignment posted in D2L</b> — your work saves under this ID, and your instructor grades it by team member.</p>
+  <p style="font-size:13px;color:#aebccb">⚠ Make sure this matches <b>your name and ID on the team roster in D2L</b> — your work saves under this ID, and your instructor grades it by team member.</p>
   <div style="background:rgba(224,90,80,.14);border-left:4px solid #E05A50;border-radius:8px;padding:11px 14px;margin:12px 0 0;font-size:13px;line-height:1.5">
     <b style="color:#FFB4AC">🔴 IMPORTANT — your work saves in THIS browser, on THIS computer.</b><br>
     Use the <b>same browser on the same computer</b> for the whole project — all six parts, all semester.
@@ -573,7 +573,7 @@
   <div class="faqbody" style="padding:14px 22px 22px;max-height:76vh;overflow:auto">
 
   <p class="faqsec">Getting started</p>
-  <details><summary>Which semester, class, Group and Team-member ID do I pick?</summary><p>Exactly what's posted in D2L: your semester and year, your class code (W sections are online), and your Group + Team-member ID from the group file. Your work saves under this full identity and your instructor grades by it. Every download (backup, Excel) records all of it — including your PIN — so you can always recover what you picked. Wrong seat? Part 1 → <b>↻ change team member</b> and fix it before you do real work.</p></details>
+  <details><summary>Which semester, class, Group and Team-member ID do I pick?</summary><p>Exactly what's posted in D2L: your semester and year, your class code (W sections are online), and your Group + Team-member ID from the team roster: the table of names and IDs for each group. Your work saves under this full identity and your instructor grades by it. Every download (backup, Excel) records all of it — including your PIN — so you can always recover what you picked. Wrong seat? Part 1 → <b>↻ change team member</b> and fix it before you do real work.</p></details>
   <details><summary>What is the PIN for? What if I forget it?</summary><p>The PIN protects your ID on a shared or lab computer, so another student can't open your work under your name. You create it the first time you enter. Forgot it? <b>Restore your own backup file</b> (⬆ Restore .json at the bottom) — that reclaims your ID — or ask your instructor. Tip: on the identity page, press <b>⬇ Save my ID card</b> — it downloads everything you picked, including the PIN you typed.</p></details>
   <details><summary>Someone else's work shows up when I open the app.</summary><p>You're on a shared computer and the last student didn't switch out. Go to <b>Part 1 → ↻ change team member</b>, pick your own Group and ID, and enter. Your own progress — including which part you were on — comes back with it.</p></details>
   <details><summary>The Part 2–6 tabs are locked.</summary><p>That's the design: each part unlocks when you <b>finish the one before it</b>. Finish Part 1 and Part 2 opens, and so on up to Part 6. Start a part only when its module is open in D2L.</p></details>
@@ -600,7 +600,7 @@
   <details><summary>Can I change answers after submitting a part?</summary><p>You can still edit, and your <i>latest</i> work goes into the next Backup and Excel you download. If you change a part you already uploaded, upload the new files too. Treat Finish as "done with this part."</p></details>
   <details><summary>How do I submit a part?</summary><p>Press <b>✓ Finish</b>, then upload the files yourself to the project assignment in D2L. The app does not send them for you. <b>Part 1:</b> three files — your ID card (MyID_….txt), your Backup (RiskLog_….json) and your Excel (RiskLog_….xlsx). <b>Parts 2–5:</b> two files — your Backup and your Excel. <b>Part 6:</b> one file — your narrative PDF.</p></details>
   <details><summary>What exactly is graded?</summary><p><b>Parts 1–5</b> are worth <b>2 points each</b>, for completion, from the files you upload to D2L. Your backup file includes a full <b>action report</b> — every answer you gave and what the analysis said — so your instructor sees process, not just answers. <b>Part 6</b> is worth <b>6 points</b>. Your instructor grades it with the rubric shown in Part 6.</p></details>
-  <details><summary>What are the Excel / Backup buttons at the bottom?</summary><p><b>⬇ Excel (.xlsx)</b> — your whole register so far, every part, in the same layout as the group register file. <b>⬇ Backup (.json)</b> / <b>⬆ Restore (.json)</b> — your save file. Both also download automatically when you finish a part.</p></details>
+  <details><summary>What are the Excel / Backup buttons at the bottom?</summary><p><b>⬇ Excel (.xlsx)</b> — your whole register so far, every part. <b>⬇ Backup (.json)</b> / <b>⬆ Restore (.json)</b> — your save file. Both also download automatically when you finish a part.</p></details>
 
   <p class="faqsec">Troubleshooting</p>
   <details><summary>The page looks cut off / I have to scroll sideways.</summary><p>The register is wide by design. On a smaller screen, scroll horizontally inside the table, or zoom the browser out one step (Ctrl + minus).</p></details>
@@ -1094,7 +1094,7 @@ function renderRows(){
   const tm=state.tm,lab=slotLabel(),rids=DATA.tmRows[tm.replace('TM','')];
   const tag={given:'EASY',clue:'CLUE',own:'YOUR OWN'};
   let h=`<tr class="titlerow"><td colspan="9">RISK REGISTER — Midtown MOB <span class="mut">· Part 1 · IDENTIFY · you are ${lab}</span></td></tr>
-    <tr class="inforow"><td colspan="9">Fill the white cells from the drop-downs, exactly as in your group file. Grey = given (just classify it). Gold = Jack Mo’s clue. Click a photo to open the scene.</td></tr>
+    <tr class="inforow"><td colspan="9">Fill the white cells from the drop-downs. Grey = given (just classify it). Gold = Jack Mo’s clue. Click a photo to open the scene.</td></tr>
     <thead class="cols"><tr>`+DATA.cols.map((c,i)=>{const k=['','category','cause','event','consequence','owner','trigger','jackmo','photo'][i];const hp=k&&DATA.help&&DATA.help[k]?DATA.help[k]:'';return `<th>${c}${hp?'<span class="ci" data-h="'+esc(hp)+'">i</span>':''}</th>`;}).join('')+`</tr></thead>`;
   rids.forEach(rid=>{
     const r=DATA.rows[rid],sc=DATA.scenes[r.photo],e=curEnt()[rid]||{};
@@ -1895,7 +1895,7 @@ function zoom(mob){document.getElementById('lbimg').src=DATA.scenes[mob].img;doc
 // ---- picker / footer ----
 function selectSlot(){undoStack.length=0;redoStack.length=0;updUndo();p2open={};const lab=slotLabel();
   document.getElementById('you').innerHTML=lab?'You are <b>'+lab+'</b>'+(state.cls?' <span style="color:#8a93a0">· '+esc(state.cls)+' · '+esc(state.sem+' '+state.yr)+'</span>':'')+' — your five rows:':'';
-  if(state.grp&&state.tm)renderWorkspace();else document.getElementById('tbody').innerHTML='<tr><td><div class="note">Pick your Group and Team member above — your five register rows load here, exactly as in the group file.</div></td></tr>';persist();}
+  if(state.grp&&state.tm)renderWorkspace();else document.getElementById('tbody').innerHTML='<tr><td><div class="note">Pick your Group and Team member above — your five register rows load here.</div></td></tr>';persist();}
 function updatePinRow(){const row=document.getElementById('pinrow'),lab=document.getElementById('pinlab'),hint=document.getElementById('pinhint'),inp=document.getElementById('pin');
   if(!row)return;inp.value='';hint.style.color='#aebccb';
   const k=slotKeyOf(state.grp,state.tm);
